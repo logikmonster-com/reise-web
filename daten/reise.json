@@ -51,6 +51,54 @@
   {
    "datum": "2026-11-28",
    "text": "Das neue MacBook Air ist da."
+  },
+  {
+   "datum": "2026-12-09",
+   "text": "Ankerplatz 0.1.0 (Build 100) ist bei TestFlight."
+  },
+  {
+   "datum": "2026-12-09",
+   "text": "Ankerplatz 0.1.1 (Build 106) ist bei TestFlight."
+  },
+  {
+   "datum": "2026-12-10",
+   "text": "Ankerplatz 0.1.1 (Build 119) ist bei TestFlight."
+  },
+  {
+   "datum": "2026-12-13",
+   "text": "Courtfunk 0.1.0 (Build 45) ist bei TestFlight."
+  },
+  {
+   "datum": "2026-12-13",
+   "text": "Ankerplatz 0.1.1 (Build 149) ist bei TestFlight."
+  },
+  {
+   "datum": "2026-12-15",
+   "text": "Courtfunk 0.1.0 (Build 62) ist bei TestFlight."
+  },
+  {
+   "datum": "2026-12-15",
+   "text": "Courtfunk 0.2.0 (Build 82) ist bei TestFlight."
+  },
+  {
+   "datum": "2026-12-19",
+   "text": "Courtfunk 0.3.0 ist bei TestFlight (Build 115) und Google Play (Build 1)."
+  },
+  {
+   "datum": "2026-12-19",
+   "text": "Ankerplatz 0.2.0 ist bei TestFlight (Build 299) und Google Play (Build 1)."
+  },
+  {
+   "datum": "2026-12-20",
+   "text": "Courtfunk 0.3.1 ist bei TestFlight (Build 131) und Google Play (Build 2)."
+  },
+  {
+   "datum": "2026-12-23",
+   "text": "Heistwerk 0.1.0 (Build 51) ist bei TestFlight."
+  },
+  {
+   "datum": "2026-12-24",
+   "text": "Heistwerk 0.2.0 (Build 65) ist bei TestFlight."
   }
  ],
  "monate": [
@@ -65,10 +113,10 @@
    "store_seit": null,
    "zahlen": {
     "issues": {
-     "gesamt": 137,
+     "gesamt": 138,
      "monate": {
       "2026-11": 0,
-      "2026-12": 137
+      "2026-12": 138
      }
     },
     "sessions": {
@@ -79,17 +127,17 @@
      }
     },
     "stunden": {
-     "gesamt": 26.8,
+     "gesamt": 26.9,
      "monate": {
       "2026-11": null,
-      "2026-12": 26.8
+      "2026-12": 26.9
      }
     },
     "tokens": {
-     "gesamt": 1113568825,
+     "gesamt": 1117387838,
      "monate": {
       "2026-11": null,
-      "2026-12": 1113568825
+      "2026-12": 1117387838
      }
     },
     "versionen": {
@@ -108,10 +156,10 @@
    "store_seit": null,
    "zahlen": {
     "issues": {
-     "gesamt": 74,
+     "gesamt": 75,
      "monate": {
       "2026-11": 0,
-      "2026-12": 74
+      "2026-12": 75
      }
     },
     "sessions": {
@@ -122,17 +170,17 @@
      }
     },
     "stunden": {
-     "gesamt": 29.6,
+     "gesamt": 29.9,
      "monate": {
       "2026-11": null,
-      "2026-12": 29.6
+      "2026-12": 29.9
      }
     },
     "tokens": {
-     "gesamt": 1421039123,
+     "gesamt": 1425237901,
      "monate": {
       "2026-11": null,
-      "2026-12": 1421039123
+      "2026-12": 1425237901
      }
     },
     "versionen": {
@@ -151,10 +199,10 @@
    "store_seit": null,
    "zahlen": {
     "issues": {
-     "gesamt": 23,
+     "gesamt": 24,
      "monate": {
       "2026-11": 0,
-      "2026-12": 23
+      "2026-12": 24
      }
     },
     "sessions": {
@@ -165,17 +213,17 @@
      }
     },
     "stunden": {
-     "gesamt": 9.7,
+     "gesamt": 10.0,
      "monate": {
       "2026-11": null,
-      "2026-12": 9.7
+      "2026-12": 10.0
      }
     },
     "tokens": {
-     "gesamt": 309561551,
+     "gesamt": 313890977,
      "monate": {
       "2026-11": null,
-      "2026-12": 309561551
+      "2026-12": 313890977
      }
     },
     "versionen": {
@@ -208,17 +256,17 @@
      }
     },
     "stunden": {
-     "gesamt": 18.5,
+     "gesamt": 18.6,
      "monate": {
       "2026-11": null,
-      "2026-12": 18.5
+      "2026-12": 18.6
      }
     },
     "tokens": {
-     "gesamt": 434411800,
+     "gesamt": 438324723,
      "monate": {
       "2026-11": null,
-      "2026-12": 434411800
+      "2026-12": 438324723
      }
     },
     "versionen": {
@@ -237,10 +285,10 @@
    "store_seit": null,
    "zahlen": {
     "issues": {
-     "gesamt": 56,
+     "gesamt": 57,
      "monate": {
       "2026-11": 0,
-      "2026-12": 56
+      "2026-12": 57
      }
     },
     "sessions": {
@@ -251,17 +299,17 @@
      }
     },
     "stunden": {
-     "gesamt": 17.6,
+     "gesamt": 17.7,
      "monate": {
       "2026-11": null,
-      "2026-12": 17.6
+      "2026-12": 17.7
      }
     },
     "tokens": {
-     "gesamt": 770909218,
+     "gesamt": 774422694,
      "monate": {
       "2026-11": null,
-      "2026-12": 770909218
+      "2026-12": 774422694
      }
     },
     "versionen": {
@@ -294,24 +342,24 @@
      }
     },
     "stunden": {
-     "gesamt": 40.9,
+     "gesamt": 41.1,
      "monate": {
       "2026-11": null,
-      "2026-12": 40.9
+      "2026-12": 41.1
      }
     },
     "tokens": {
-     "gesamt": 1016994744,
+     "gesamt": 1022075567,
      "monate": {
       "2026-11": null,
-      "2026-12": 1016994744
+      "2026-12": 1022075567
      }
     },
     "versionen": {
-     "gesamt": 19,
+     "gesamt": 20,
      "monate": {
       "2026-11": 0,
-      "2026-12": 19
+      "2026-12": 20
      }
     }
    }
@@ -363,17 +411,17 @@
  "sessions_ohne_monat": 0,
  "stand": "2026-12-24",
  "tokens_geschrieben": {
-  "gesamt": 29491319,
+  "gesamt": 29590787,
   "monate": {
    "2026-11": null,
-   "2026-12": 29491319
+   "2026-12": 29590787
   }
  },
  "tokens_wert": {
-  "gesamt": 329846,
+  "gesamt": 331181,
   "monate": {
    "2026-11": null,
-   "2026-12": 329846
+   "2026-12": 331181
   }
  },
  "zahlen": {
@@ -397,11 +445,11 @@
    "stufe": 100
   },
   "issues": {
-   "gesamt": 388,
+   "gesamt": 392,
    "geschaetzt": false,
    "monate": {
     "2026-11": 0,
-    "2026-12": 388
+    "2026-12": 392
    },
    "seit": null
   },
@@ -434,20 +482,20 @@
    "seit": null
   },
   "stunden": {
-   "gesamt": 121.1,
+   "gesamt": 121.3,
    "geschaetzt": true,
    "monate": {
     "2026-11": null,
-    "2026-12": 121.1
+    "2026-12": 121.3
    },
    "seit": "2026-12-02"
   },
   "tokens": {
-   "gesamt": 8245221509,
+   "gesamt": 8270075948,
    "geschaetzt": false,
    "monate": {
     "2026-11": null,
-    "2026-12": 8245221509
+    "2026-12": 8270075948
    },
    "seit": "2026-12-02"
   },
@@ -462,11 +510,11 @@
    "stufe": 100
   },
   "versionen": {
-   "gesamt": 38,
+   "gesamt": 39,
    "geschaetzt": false,
    "monate": {
     "2026-11": 0,
-    "2026-12": 38
+    "2026-12": 39
    },
    "seit": null
   }
