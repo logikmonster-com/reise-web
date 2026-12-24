@@ -1,0 +1,120 @@
+/* Meine Reise (W63): nur, was die Seite zusätzlich zu monsterform braucht.
+   Farben, Schrift und Abstände kommen aus den Variablen von monsterform. */
+
+:root {
+  --inhalt-breite: 52rem;
+  --saeule-hoehe: 11rem;
+  --saeule-breite: 1.5rem;
+  --saeule-leer: color-mix(in srgb, var(--akzent) 20%, var(--grund));
+}
+
+/* Wellenfarben von monsterform (zart, zart2) und der Kopf der Vorlage
+   „Ankerplatz testen“, je Tageszeit wie in monsterform.css. */
+:root, :root[data-tageszeit="mittag"] { --zart: #e3e5cf; --zart2: #d3d9ba; --kopf: #23607a; --auf-kopf: #ffffff; --gischt: #9dbbc8; }
+@media (prefers-color-scheme: light) { :root[data-tageszeit="morgen"] { --zart: #cfe0e8; --zart2: #b9d1dd; --kopf: #1d6a85; --leise: #42545e; --akzent-text: #14566d; } }
+:root[data-tageszeit="abend"] { --zart: #262b3e; --zart2: #30374f; --kopf: #30374f; --auf-kopf: #f2eadc; --gischt: #4a5578; }
+@media (prefers-color-scheme: dark) {
+  :root, :root[data-tageszeit] { --zart: #262b3e; --zart2: #30374f; --kopf: #30374f; --auf-kopf: #f2eadc; --gischt: #4a5578; }
+}
+
+header { position: relative; background: var(--kopf); color: var(--auf-kopf); }
+.kopf { max-width: calc(var(--inhalt-breite) + 2 * var(--rand)); margin-inline: auto; padding: var(--abstand-xxl) min(var(--rand), 6vw) 6rem; }
+.kopf h1 { margin: 0 0 var(--abstand-s); font-weight: 800; }
+.kopf p { max-width: 34rem; margin: 0; font-size: 1.1875rem; font-weight: 500; line-height: 1.4; hyphens: manual; }
+header svg { position: absolute; inset: auto 0 -1px; display: block; width: 100%; height: 5rem; }
+.gischt { fill: var(--gischt); opacity: 0.45; }
+.strand { fill: var(--grund); }
+main { padding-top: var(--abstand-s); padding-bottom: 6rem; }
+
+.wellen { position: fixed; inset: auto 0 0; z-index: -1; width: 100%; height: 22vh; pointer-events: none; }
+.hinten { fill: var(--zart); animation: hinten 24s linear infinite; }
+.vorn { fill: var(--zart2); animation: vorn 17s linear infinite; }
+@keyframes hinten { from { transform: translateX(-400px); } to { transform: none; } }
+@keyframes vorn { to { transform: translateX(-320px); } }
+
+h2 { font-size: 1.625rem; margin-top: var(--abstand-xxl); }
+.lead { max-width: 34rem; color: var(--leise); font-size: 1.1875rem; }
+.hinweis, .saeulen li, #ziele { hyphens: manual; }
+.beispiel {
+  padding: var(--abstand-s) var(--abstand-m);
+  border: 1px solid var(--akzent-text);
+  border-radius: var(--rundung-klein);
+  font-weight: var(--schrift-knopf-gewicht);
+}
+[hidden] { display: none !important; }
+
+.zeile { display: flex; flex-wrap: wrap; gap: 0 var(--abstand-m); align-items: baseline; justify-content: space-between; margin-bottom: var(--abstand-m); }
+select {
+  min-height: var(--sichtbar-mindestens);
+  margin-inline-start: var(--abstand-xs);
+  padding: 0 var(--abstand-s);
+  border: 1px solid var(--schleier-rand);
+  border-radius: var(--rundung-klein);
+  background: var(--flaeche);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+}
+
+table { font-size: var(--schrift-hinweis); line-height: var(--schrift-hinweis-zeile); }
+th { font-weight: var(--schrift-hinweis-gewicht); }
+td { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+th:last-child, td:last-child { padding-inline-end: 0; }
+.fehlt { color: var(--leise); }
+details { margin-top: var(--abstand-m); }
+summary { display: flex; align-items: center; min-height: var(--tippflaeche); color: var(--akzent-text); font-weight: var(--schrift-knopf-gewicht); cursor: pointer; }
+summary::after { content: "▾"; margin-inline-start: var(--abstand-xs); }
+details[open] summary::after { content: "▴"; }
+.breit { overflow-x: auto; background: var(--grund); border-radius: var(--rundung-klein); }
+#monate thead th { text-align: end; white-space: nowrap; }
+#monate tr > :first-child { position: sticky; inset-inline-start: 0; min-width: 8.5rem; background: var(--grund); text-align: start; }
+
+/* Kacheln: eine Zahl, darunter die Aufteilung je App. */
+.kacheln { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--abstand-m); align-items: start; }
+.kachel { padding: var(--abstand-m) var(--abstand-l); background: var(--flaeche); border: 1px solid var(--schleier-rand); border-radius: var(--rundung-flaeche); }
+.kachel h3, .kachel h4 { margin: 0; color: var(--leise); font-size: var(--schrift-hinweis); font-weight: var(--schrift-hinweis-gewicht); line-height: var(--schrift-hinweis-zeile); }
+.kachel .wert { margin: 0; font-size: 2rem; font-weight: var(--schrift-zahl-gewicht); line-height: 1.3; }
+.kachel ul { margin: var(--abstand-xs) 0 0; padding: 0; list-style: none; font-size: var(--schrift-hinweis); line-height: var(--schrift-hinweis-zeile); }
+.kachel li { display: flex; justify-content: space-between; gap: var(--abstand-s); margin: 0; padding: var(--abstand-xxs) 0; border-top: 1px solid var(--linie); hyphens: manual; }
+.kachel li span:first-child { font-weight: var(--schrift-hinweis-gewicht); }
+.kachel li span:last-child { text-align: end; font-variant-numeric: tabular-nums; }
+
+/* Säulen: Meter von unten bis zum nächsten Ziel, leere Bahn im selben Ton. */
+.saeulen { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.25rem, 1fr)); gap: var(--abstand-xl) var(--abstand-s); margin: 0; padding: 0; list-style: none; }
+.saeulen li { display: flex; flex-direction: column; align-items: center; margin: 0; text-align: center; font-size: var(--schrift-hinweis); line-height: var(--schrift-hinweis-zeile); }
+.saeulen .wert { font-size: 1.375rem; font-weight: var(--schrift-zahl-gewicht); line-height: 1.3; }
+.saeule {
+  position: relative;
+  width: var(--saeule-breite);
+  height: var(--saeule-hoehe);
+  margin: var(--abstand-xs) 0;
+  overflow: hidden;
+  border-radius: 0.25rem 0.25rem 0 0;
+  background: var(--saeule-leer);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--akzent) 45%, transparent); /* auch vor den Wellen sichtbar */
+}
+.saeule span { position: absolute; inset: auto 0 0; border-radius: 0.25rem 0.25rem 0 0; background: var(--akzent); transition: height var(--bewegung-seite) ease-out; }
+@media (min-width: 48rem) { .saeulen { grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); } }
+#kosten { --saeule-hoehe: 7rem; }
+.saeulen .name { font-weight: var(--schrift-knopf-gewicht); }
+.leise { color: var(--leise); }
+
+#ziele { margin: 0; padding: 0; list-style: none; }
+#ziele li { display: grid; grid-template-columns: 1.75rem 1fr; margin: 0; padding: var(--abstand-s) 0; border-bottom: 1px solid var(--linie); }
+#ziele strong { display: block; }
+#ziele .zeichen { color: var(--akzent-text); font-weight: 800; }
+#ziele div span { display: block; font-size: var(--schrift-hinweis); line-height: var(--schrift-hinweis-zeile); }
+
+#meilensteine { margin: 0; padding: 0; list-style: none; border-inline-start: 2px solid var(--linie); }
+#meilensteine li { position: relative; margin: 0; padding: 0 0 var(--abstand-l) var(--abstand-l); }
+#meilensteine li:last-child { padding-bottom: 0; }
+#meilensteine li::before { content: ""; position: absolute; inset-inline-start: calc(-0.375rem - 1px); top: 0.3rem; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--akzent); }
+#meilensteine time { display: block; color: var(--leise); font-size: var(--schrift-hinweis); font-weight: var(--schrift-hinweis-gewicht); }
+#zaehlung { padding-inline-start: var(--abstand-m); max-width: 38rem; }
+
+@media (prefers-contrast: more) { .wellen { display: none; } }
+@media (forced-colors: active) {
+  .wellen, header svg { display: none; }
+  .saeule { border: 1px solid CanvasText; }
+  .saeule span, #meilensteine li::before { background: Highlight; forced-color-adjust: none; }
+}

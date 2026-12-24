@@ -1,0 +1,416 @@
+{
+ "beispiel": false,
+ "downloads_arten": {
+  "store": {
+   "gesamt": 0,
+   "monate": {
+    "2026-12": 0
+   }
+  },
+  "test": {
+   "gesamt": 13,
+   "monate": {
+    "2026-12": 13
+   }
+  }
+ },
+ "format": 1,
+ "kosten_arten": {
+  "claude": {
+   "gesamt": null,
+   "monate": {
+    "2026-12": null
+   }
+  },
+  "domains": {
+   "gesamt": null,
+   "monate": {
+    "2026-12": null
+   }
+  },
+  "entwicklerkonten": {
+   "gesamt": null,
+   "monate": {
+    "2026-12": null
+   }
+  },
+  "geraete": {
+   "gesamt": null,
+   "monate": {
+    "2026-12": null
+   }
+  }
+ },
+ "meilensteine": [],
+ "monate": [
+  "2026-12"
+ ],
+ "projekte": [
+  {
+   "art": "app",
+   "name": "Ankerplatz",
+   "stand": "test",
+   "store_seit": null,
+   "zahlen": {
+    "issues": {
+     "gesamt": 137,
+     "monate": {
+      "2026-12": 137
+     }
+    },
+    "sessions": {
+     "gesamt": 158,
+     "monate": {
+      "2026-12": 158
+     }
+    },
+    "stunden": {
+     "gesamt": 26.8,
+     "monate": {
+      "2026-12": 26.8
+     }
+    },
+    "tokens": {
+     "gesamt": 1113335794,
+     "monate": {
+      "2026-12": 1113335794
+     }
+    },
+    "versionen": {
+     "gesamt": 3,
+     "monate": {
+      "2026-12": 3
+     }
+    }
+   }
+  },
+  {
+   "art": "app",
+   "name": "Courtfunk",
+   "stand": "test",
+   "store_seit": null,
+   "zahlen": {
+    "issues": {
+     "gesamt": 72,
+     "monate": {
+      "2026-12": 72
+     }
+    },
+    "sessions": {
+     "gesamt": 64,
+     "monate": {
+      "2026-12": 64
+     }
+    },
+    "stunden": {
+     "gesamt": 28.5,
+     "monate": {
+      "2026-12": 28.5
+     }
+    },
+    "tokens": {
+     "gesamt": 1397255290,
+     "monate": {
+      "2026-12": 1397255290
+     }
+    },
+    "versionen": {
+     "gesamt": 4,
+     "monate": {
+      "2026-12": 4
+     }
+    }
+   }
+  },
+  {
+   "art": "app",
+   "name": "Kaderform",
+   "stand": "arbeit",
+   "store_seit": null,
+   "zahlen": {
+    "issues": {
+     "gesamt": 21,
+     "monate": {
+      "2026-12": 21
+     }
+    },
+    "sessions": {
+     "gesamt": 0,
+     "monate": {
+      "2026-12": 0
+     }
+    },
+    "stunden": {
+     "gesamt": 8.6,
+     "monate": {
+      "2026-12": 8.6
+     }
+    },
+    "tokens": {
+     "gesamt": 277770345,
+     "monate": {
+      "2026-12": 277770345
+     }
+    },
+    "versionen": {
+     "gesamt": 0,
+     "monate": {
+      "2026-12": 0
+     }
+    }
+   }
+  },
+  {
+   "art": "spiel",
+   "name": "Heistwerk",
+   "stand": "test",
+   "store_seit": null,
+   "zahlen": {
+    "issues": {
+     "gesamt": 30,
+     "monate": {
+      "2026-12": 30
+     }
+    },
+    "sessions": {
+     "gesamt": 3,
+     "monate": {
+      "2026-12": 3
+     }
+    },
+    "stunden": {
+     "gesamt": 17.5,
+     "monate": {
+      "2026-12": 17.5
+     }
+    },
+    "tokens": {
+     "gesamt": 412791310,
+     "monate": {
+      "2026-12": 412791310
+     }
+    },
+    "versionen": {
+     "gesamt": 2,
+     "monate": {
+      "2026-12": 2
+     }
+    }
+   }
+  },
+  {
+   "art": "werkzeug",
+   "name": "monsterform",
+   "stand": null,
+   "store_seit": null,
+   "zahlen": {
+    "issues": {
+     "gesamt": 56,
+     "monate": {
+      "2026-12": 56
+     }
+    },
+    "sessions": {
+     "gesamt": null,
+     "monate": {
+      "2026-12": null
+     }
+    },
+    "stunden": {
+     "gesamt": 17.6,
+     "monate": {
+      "2026-12": 17.6
+     }
+    },
+    "tokens": {
+     "gesamt": 770909218,
+     "monate": {
+      "2026-12": 770909218
+     }
+    },
+    "versionen": {
+     "gesamt": 10,
+     "monate": {
+      "2026-12": 10
+     }
+    }
+   }
+  },
+  {
+   "art": "werkzeug",
+   "name": "monsterwerk",
+   "stand": null,
+   "store_seit": null,
+   "zahlen": {
+    "issues": {
+     "gesamt": 66,
+     "monate": {
+      "2026-12": 66
+     }
+    },
+    "sessions": {
+     "gesamt": null,
+     "monate": {
+      "2026-12": null
+     }
+    },
+    "stunden": {
+     "gesamt": 39.7,
+     "monate": {
+      "2026-12": 39.7
+     }
+    },
+    "tokens": {
+     "gesamt": 987929605,
+     "monate": {
+      "2026-12": 987929605
+     }
+    },
+    "versionen": {
+     "gesamt": 19,
+     "monate": {
+      "2026-12": 19
+     }
+    }
+   }
+  },
+  {
+   "art": "uebergreifend",
+   "name": "Übergreifend",
+   "stand": null,
+   "store_seit": null,
+   "zahlen": {
+    "issues": {
+     "gesamt": 0,
+     "monate": {
+      "2026-12": 0
+     }
+    },
+    "sessions": {
+     "gesamt": null,
+     "monate": {
+      "2026-12": null
+     }
+    },
+    "stunden": {
+     "gesamt": 55.1,
+     "monate": {
+      "2026-12": 55.1
+     }
+    },
+    "tokens": {
+     "gesamt": 3178736248,
+     "monate": {
+      "2026-12": 3178736248
+     }
+    },
+    "versionen": {
+     "gesamt": 0,
+     "monate": {
+      "2026-12": 0
+     }
+    }
+   }
+  }
+ ],
+ "sessions_ohne_monat": 0,
+ "stand": "2026-12-24",
+ "tokens_geschrieben": {
+  "gesamt": 28858634,
+  "monate": {
+   "2026-12": 28858634
+  }
+ },
+ "tokens_wert": {
+  "gesamt": 324333,
+  "monate": {
+   "2026-12": 324333
+  }
+ },
+ "zahlen": {
+  "apps": {
+   "gesamt": 3,
+   "geschaetzt": false,
+   "monate": {
+    "2026-12": 3
+   },
+   "seit": null
+  },
+  "downloads": {
+   "gesamt": 13,
+   "geschaetzt": false,
+   "monate": {
+    "2026-12": 13
+   },
+   "seit": null,
+   "stufe": 100
+  },
+  "issues": {
+   "gesamt": 382,
+   "geschaetzt": false,
+   "monate": {
+    "2026-12": 382
+   },
+   "seit": null
+  },
+  "kosten": {
+   "gesamt": null,
+   "geschaetzt": false,
+   "monate": {
+    "2026-12": null
+   },
+   "seit": null,
+   "stufe": 10000
+  },
+  "sessions": {
+   "gesamt": 225,
+   "geschaetzt": false,
+   "monate": {
+    "2026-12": 225
+   },
+   "seit": "2026-12-09"
+  },
+  "spiele": {
+   "gesamt": 1,
+   "geschaetzt": false,
+   "monate": {
+    "2026-12": 1
+   },
+   "seit": null
+  },
+  "stunden": {
+   "gesamt": 119.9,
+   "geschaetzt": true,
+   "monate": {
+    "2026-12": 119.9
+   },
+   "seit": "2026-12-02"
+  },
+  "tokens": {
+   "gesamt": 8138727810,
+   "geschaetzt": false,
+   "monate": {
+    "2026-12": 8138727810
+   },
+   "seit": "2026-12-02"
+  },
+  "umsatz": {
+   "gesamt": 0,
+   "geschaetzt": false,
+   "monate": {
+    "2026-12": 0
+   },
+   "seit": null,
+   "stufe": 10000
+  },
+  "versionen": {
+   "gesamt": 38,
+   "geschaetzt": false,
+   "monate": {
+    "2026-12": 38
+   },
+   "seit": null
+  }
+ },
+ "ziele": []
+}

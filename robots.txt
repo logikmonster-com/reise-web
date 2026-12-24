@@ -1,0 +1,4 @@
+# Die Seite selbst bittet mit „noindex“ darum, nicht aufgenommen zu werden.
+# Dafür müssen Suchmaschinen sie lesen dürfen, sonst sehen sie die Bitte nicht.
+User-agent: *
+Disallow: /daten/
