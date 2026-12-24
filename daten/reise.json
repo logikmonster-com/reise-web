@@ -108,10 +108,10 @@
    "store_seit": null,
    "zahlen": {
     "issues": {
-     "gesamt": 72,
+     "gesamt": 74,
      "monate": {
       "2026-11": 0,
-      "2026-12": 72
+      "2026-12": 74
      }
     },
     "sessions": {
@@ -122,17 +122,17 @@
      }
     },
     "stunden": {
-     "gesamt": 28.8,
+     "gesamt": 29.6,
      "monate": {
       "2026-11": null,
-      "2026-12": 28.8
+      "2026-12": 29.6
      }
     },
     "tokens": {
-     "gesamt": 1403916309,
+     "gesamt": 1421039123,
      "monate": {
       "2026-11": null,
-      "2026-12": 1403916309
+      "2026-12": 1421039123
      }
     },
     "versionen": {
@@ -151,10 +151,10 @@
    "store_seit": null,
    "zahlen": {
     "issues": {
-     "gesamt": 22,
+     "gesamt": 23,
      "monate": {
       "2026-11": 0,
-      "2026-12": 22
+      "2026-12": 23
      }
     },
     "sessions": {
@@ -165,17 +165,17 @@
      }
     },
     "stunden": {
-     "gesamt": 9.0,
+     "gesamt": 9.7,
      "monate": {
       "2026-11": null,
-      "2026-12": 9.0
+      "2026-12": 9.7
      }
     },
     "tokens": {
-     "gesamt": 290072651,
+     "gesamt": 309561551,
      "monate": {
       "2026-11": null,
-      "2026-12": 290072651
+      "2026-12": 309561551
      }
     },
     "versionen": {
@@ -194,10 +194,10 @@
    "store_seit": null,
    "zahlen": {
     "issues": {
-     "gesamt": 30,
+     "gesamt": 31,
      "monate": {
       "2026-11": 0,
-      "2026-12": 30
+      "2026-12": 31
      }
     },
     "sessions": {
@@ -208,17 +208,17 @@
      }
     },
     "stunden": {
-     "gesamt": 17.9,
+     "gesamt": 18.5,
      "monate": {
       "2026-11": null,
-      "2026-12": 17.9
+      "2026-12": 18.5
      }
     },
     "tokens": {
-     "gesamt": 417904297,
+     "gesamt": 434411800,
      "monate": {
       "2026-11": null,
-      "2026-12": 417904297
+      "2026-12": 434411800
      }
     },
     "versionen": {
@@ -280,10 +280,10 @@
    "store_seit": null,
    "zahlen": {
     "issues": {
-     "gesamt": 66,
+     "gesamt": 67,
      "monate": {
       "2026-11": 0,
-      "2026-12": 66
+      "2026-12": 67
      }
     },
     "sessions": {
@@ -294,17 +294,17 @@
      }
     },
     "stunden": {
-     "gesamt": 40.0,
+     "gesamt": 40.9,
      "monate": {
       "2026-11": null,
-      "2026-12": 40.0
+      "2026-12": 40.9
      }
     },
     "tokens": {
-     "gesamt": 998768333,
+     "gesamt": 1016994744,
      "monate": {
       "2026-11": null,
-      "2026-12": 998768333
+      "2026-12": 1016994744
      }
     },
     "versionen": {
@@ -363,17 +363,17 @@
  "sessions_ohne_monat": 0,
  "stand": "2026-12-24",
  "tokens_geschrieben": {
-  "gesamt": 29124976,
+  "gesamt": 29491319,
   "monate": {
    "2026-11": null,
-   "2026-12": 29124976
+   "2026-12": 29491319
   }
  },
  "tokens_wert": {
-  "gesamt": 326458,
+  "gesamt": 329846,
   "monate": {
    "2026-11": null,
-   "2026-12": 326458
+   "2026-12": 329846
   }
  },
  "zahlen": {
@@ -397,11 +397,11 @@
    "stufe": 100
   },
   "issues": {
-   "gesamt": 383,
+   "gesamt": 388,
    "geschaetzt": false,
    "monate": {
     "2026-11": 0,
-    "2026-12": 383
+    "2026-12": 388
    },
    "seit": null
   },
@@ -434,20 +434,20 @@
    "seit": null
   },
   "stunden": {
-   "gesamt": 120.2,
+   "gesamt": 121.1,
    "geschaetzt": true,
    "monate": {
     "2026-11": null,
-    "2026-12": 120.2
+    "2026-12": 121.1
    },
    "seit": "2026-12-02"
   },
   "tokens": {
-   "gesamt": 8173875881,
+   "gesamt": 8245221509,
    "geschaetzt": false,
    "monate": {
     "2026-11": null,
-    "2026-12": 8173875881
+    "2026-12": 8245221509
    },
    "seit": "2026-12-02"
   },
@@ -459,7 +459,7 @@
     "2026-12": 0
    },
    "seit": null,
-   "stufe": 10000
+   "stufe": 100
   },
   "versionen": {
    "gesamt": 38,
@@ -471,5 +471,54 @@
    "seit": null
   }
  },
- "ziele": []
+ "ziele": [
+  {
+   "belohnung": null,
+   "erreicht": "2026-12-24",
+   "zahl": "downloads",
+   "ziel": 1
+  },
+  {
+   "belohnung": null,
+   "erreicht": "2026-12-24",
+   "zahl": "downloads",
+   "ziel": 10
+  },
+  {
+   "belohnung": null,
+   "erreicht": null,
+   "zahl": "downloads",
+   "ziel": 100
+  },
+  {
+   "belohnung": null,
+   "erreicht": null,
+   "zahl": "downloads",
+   "ziel": 1000
+  },
+  {
+   "belohnung": null,
+   "erreicht": null,
+   "zahl": "umsatz",
+   "ziel": 100
+  },
+  {
+   "belohnung": null,
+   "erreicht": null,
+   "zahl": "umsatz",
+   "ziel": 10000
+  },
+  {
+   "belohnung": null,
+   "erreicht": null,
+   "zahl": "umsatz",
+   "ziel": 100000
+  },
+  {
+   "belohnung": "Mac mini",
+   "erreicht": null,
+   "zahl": "umsatz",
+   "ziel": 300000
+  }
+ ]
 }
