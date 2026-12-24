@@ -95,7 +95,7 @@ details[open] summary::after { content: "▴"; }
 }
 .saeule span { position: absolute; inset: auto 0 0; border-radius: 0.25rem 0.25rem 0 0; background: var(--akzent); transition: height var(--bewegung-seite) ease-out; }
 @media (min-width: 48rem) { .saeulen { grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); } }
-#kosten { --saeule-hoehe: 7rem; }
+#kosten { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); margin-top: var(--abstand-xl); }
 .saeulen .name { font-weight: var(--schrift-knopf-gewicht); }
 .leise { color: var(--leise); }
 

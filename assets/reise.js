@@ -120,9 +120,12 @@
     });
     var arten = id("kosten");
     arten.replaceChildren();
-    Object.keys(ARTEN).forEach(function (a) {
-      saeule(arten, "kosten", ARTEN[a], von(d.kosten_arten[a]), d.zahlen.kosten.stufe, []);
-    });
+    var kosten = von(d.zahlen.kosten);
+    kachel(arten, "h3", "Kosten nach Art", kosten === null ? FEHLT : wertText("kosten", kosten),
+      d.beispiel && kosten !== null ? "Beispiel" : "",
+      Object.keys(ARTEN).map(function (a) { return [ARTEN[a], von(d.kosten_arten[a])]; })
+        .sort(function (x, y) { return (y[1] || 0) - (x[1] || 0); })
+        .map(function (r) { return [r[0], r[1] === null ? FEHLT : wertText("kosten", r[1])]; }));
     var kacheln = id("kacheln");
     kacheln.replaceChildren();
     ["issues", "versionen", "sessions", "stunden", "tokens"].forEach(function (k) {
