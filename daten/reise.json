@@ -99,6 +99,10 @@
   {
    "datum": "2026-12-24",
    "text": "Heistwerk 0.2.0 (Build 65) ist bei TestFlight."
+  },
+  {
+   "datum": "2026-12-25",
+   "text": "Heistwerk 0.3.0 (Build 82) ist bei TestFlight."
   }
  ],
  "monate": [
@@ -170,17 +174,17 @@
      }
     },
     "stunden": {
-     "gesamt": 35.0,
+     "gesamt": 35.4,
      "monate": {
       "2026-11": null,
-      "2026-12": 35.0
+      "2026-12": 35.4
      }
     },
     "tokens": {
-     "gesamt": 1528486724,
+     "gesamt": 1536549908,
      "monate": {
       "2026-11": null,
-      "2026-12": 1528486724
+      "2026-12": 1536549908
      }
     },
     "versionen": {
@@ -199,10 +203,10 @@
    "store_seit": null,
    "zahlen": {
     "issues": {
-     "gesamt": 27,
+     "gesamt": 28,
      "monate": {
       "2026-11": 0,
-      "2026-12": 27
+      "2026-12": 28
      }
     },
     "sessions": {
@@ -213,17 +217,17 @@
      }
     },
     "stunden": {
-     "gesamt": 12.3,
+     "gesamt": 12.5,
      "monate": {
       "2026-11": null,
-      "2026-12": 12.3
+      "2026-12": 12.5
      }
     },
     "tokens": {
-     "gesamt": 365473600,
+     "gesamt": 375509731,
      "monate": {
       "2026-11": null,
-      "2026-12": 365473600
+      "2026-12": 375509731
      }
     },
     "versionen": {
@@ -256,17 +260,17 @@
      }
     },
     "stunden": {
-     "gesamt": 24.6,
+     "gesamt": 25.1,
      "monate": {
       "2026-11": null,
-      "2026-12": 24.6
+      "2026-12": 25.1
      }
     },
     "tokens": {
-     "gesamt": 556062376,
+     "gesamt": 563934724,
      "monate": {
       "2026-11": null,
-      "2026-12": 556062376
+      "2026-12": 563934724
      }
     },
     "versionen": {
@@ -342,17 +346,17 @@
      }
     },
     "stunden": {
-     "gesamt": 46.8,
+     "gesamt": 47.2,
      "monate": {
       "2026-11": null,
-      "2026-12": 46.8
+      "2026-12": 47.2
      }
     },
     "tokens": {
-     "gesamt": 1137325287,
+     "gesamt": 1151836722,
      "monate": {
       "2026-11": null,
-      "2026-12": 1137325287
+      "2026-12": 1151836722
      }
     },
     "versionen": {
@@ -411,17 +415,17 @@
  "sessions_ohne_monat": 0,
  "stand": "2026-12-25",
  "tokens_geschrieben": {
-  "gesamt": 32002377,
+  "gesamt": 32321637,
   "monate": {
    "2026-11": null,
-   "2026-12": 32002377
+   "2026-12": 32321637
   }
  },
  "tokens_wert": {
-  "gesamt": 354794,
+  "gesamt": 357923,
   "monate": {
    "2026-11": null,
-   "2026-12": 354794
+   "2026-12": 357923
   }
  },
  "zahlen": {
@@ -450,11 +454,11 @@
    "stufe": 100
   },
   "issues": {
-   "gesamt": 419,
+   "gesamt": 420,
    "geschaetzt": false,
    "monate": {
     "2026-11": 0,
-    "2026-12": 419
+    "2026-12": 420
    },
    "seit": null
   },
@@ -497,20 +501,20 @@
    "seit": null
   },
   "stunden": {
-   "gesamt": 128.1,
+   "gesamt": 128.5,
    "geschaetzt": true,
    "monate": {
     "2026-11": null,
-    "2026-12": 128.1
+    "2026-12": 128.5
    },
    "seit": "2026-12-02"
   },
   "tokens": {
-   "gesamt": 8710575486,
+   "gesamt": 8751058584,
    "geschaetzt": false,
    "monate": {
     "2026-11": null,
-    "2026-12": 8710575486
+    "2026-12": 8751058584
    },
    "seit": "2026-12-02"
   },
