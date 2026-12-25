@@ -113,31 +113,31 @@
    "store_seit": null,
    "zahlen": {
     "issues": {
-     "gesamt": 138,
+     "gesamt": 141,
      "monate": {
       "2026-11": 0,
-      "2026-12": 138
+      "2026-12": 141
      }
     },
     "sessions": {
-     "gesamt": 162,
+     "gesamt": 164,
      "monate": {
       "2026-11": null,
-      "2026-12": 162
+      "2026-12": 164
      }
     },
     "stunden": {
-     "gesamt": 27.8,
+     "gesamt": 28.9,
      "monate": {
       "2026-11": null,
-      "2026-12": 27.8
+      "2026-12": 28.9
      }
     },
     "tokens": {
-     "gesamt": 1142610390,
+     "gesamt": 1166209310,
      "monate": {
       "2026-11": null,
-      "2026-12": 1142610390
+      "2026-12": 1166209310
      }
     },
     "versionen": {
@@ -156,10 +156,10 @@
    "store_seit": null,
    "zahlen": {
     "issues": {
-     "gesamt": 77,
+     "gesamt": 81,
      "monate": {
       "2026-11": 0,
-      "2026-12": 77
+      "2026-12": 81
      }
     },
     "sessions": {
@@ -170,17 +170,17 @@
      }
     },
     "stunden": {
-     "gesamt": 32.3,
+     "gesamt": 35.0,
      "monate": {
       "2026-11": null,
-      "2026-12": 32.3
+      "2026-12": 35.0
      }
     },
     "tokens": {
-     "gesamt": 1468393350,
+     "gesamt": 1528486724,
      "monate": {
       "2026-11": null,
-      "2026-12": 1468393350
+      "2026-12": 1528486724
      }
     },
     "versionen": {
@@ -199,10 +199,10 @@
    "store_seit": null,
    "zahlen": {
     "issues": {
-     "gesamt": 24,
+     "gesamt": 27,
      "monate": {
       "2026-11": 0,
-      "2026-12": 24
+      "2026-12": 27
      }
     },
     "sessions": {
@@ -213,17 +213,17 @@
      }
     },
     "stunden": {
-     "gesamt": 11.4,
+     "gesamt": 12.3,
      "monate": {
       "2026-11": null,
-      "2026-12": 11.4
+      "2026-12": 12.3
      }
     },
     "tokens": {
-     "gesamt": 341631560,
+     "gesamt": 365473600,
      "monate": {
       "2026-11": null,
-      "2026-12": 341631560
+      "2026-12": 365473600
      }
     },
     "versionen": {
@@ -242,10 +242,10 @@
    "store_seit": null,
    "zahlen": {
     "issues": {
-     "gesamt": 34,
+     "gesamt": 39,
      "monate": {
       "2026-11": 0,
-      "2026-12": 34
+      "2026-12": 39
      }
     },
     "sessions": {
@@ -256,24 +256,24 @@
      }
     },
     "stunden": {
-     "gesamt": 21.1,
+     "gesamt": 24.6,
      "monate": {
       "2026-11": null,
-      "2026-12": 21.1
+      "2026-12": 24.6
      }
     },
     "tokens": {
-     "gesamt": 485321464,
+     "gesamt": 556062376,
      "monate": {
       "2026-11": null,
-      "2026-12": 485321464
+      "2026-12": 556062376
      }
     },
     "versionen": {
-     "gesamt": 2,
+     "gesamt": 3,
      "monate": {
       "2026-11": 0,
-      "2026-12": 2
+      "2026-12": 3
      }
     }
    }
@@ -285,10 +285,10 @@
    "store_seit": null,
    "zahlen": {
     "issues": {
-     "gesamt": 57,
+     "gesamt": 58,
      "monate": {
       "2026-11": 0,
-      "2026-12": 57
+      "2026-12": 58
      }
     },
     "sessions": {
@@ -299,17 +299,17 @@
      }
     },
     "stunden": {
-     "gesamt": 17.9,
+     "gesamt": 18.1,
      "monate": {
       "2026-11": null,
-      "2026-12": 17.9
+      "2026-12": 18.1
      }
     },
     "tokens": {
-     "gesamt": 774422694,
+     "gesamt": 778281941,
      "monate": {
       "2026-11": null,
-      "2026-12": 774422694
+      "2026-12": 778281941
      }
     },
     "versionen": {
@@ -328,10 +328,10 @@
    "store_seit": null,
    "zahlen": {
     "issues": {
-     "gesamt": 70,
+     "gesamt": 73,
      "monate": {
       "2026-11": 0,
-      "2026-12": 70
+      "2026-12": 73
      }
     },
     "sessions": {
@@ -342,24 +342,24 @@
      }
     },
     "stunden": {
-     "gesamt": 43.4,
+     "gesamt": 46.8,
      "monate": {
       "2026-11": null,
-      "2026-12": 43.4
+      "2026-12": 46.8
      }
     },
     "tokens": {
-     "gesamt": 1071776507,
+     "gesamt": 1137325287,
      "monate": {
       "2026-11": null,
-      "2026-12": 1071776507
+      "2026-12": 1137325287
      }
     },
     "versionen": {
-     "gesamt": 20,
+     "gesamt": 21,
      "monate": {
       "2026-11": 0,
-      "2026-12": 20
+      "2026-12": 21
      }
     }
    }
@@ -411,17 +411,17 @@
  "sessions_ohne_monat": 0,
  "stand": "2026-12-25",
  "tokens_geschrieben": {
-  "gesamt": 30895756,
+  "gesamt": 32002377,
   "monate": {
    "2026-11": null,
-   "2026-12": 30895756
+   "2026-12": 32002377
   }
  },
  "tokens_wert": {
-  "gesamt": 342520,
+  "gesamt": 354794,
   "monate": {
    "2026-11": null,
-   "2026-12": 342520
+   "2026-12": 354794
   }
  },
  "zahlen": {
@@ -435,8 +435,13 @@
    "seit": null
   },
   "downloads": {
+   "danach": 1000,
    "gesamt": 13,
    "geschaetzt": false,
+   "geschafft": [
+    1,
+    10
+   ],
    "monate": {
     "2026-11": null,
     "2026-12": 13
@@ -445,17 +450,22 @@
    "stufe": 100
   },
   "issues": {
-   "gesamt": 400,
+   "gesamt": 419,
    "geschaetzt": false,
    "monate": {
     "2026-11": 0,
-    "2026-12": 400
+    "2026-12": 419
    },
    "seit": null
   },
   "kosten": {
+   "danach": 10000000,
    "gesamt": 167259,
    "geschaetzt": false,
+   "geschafft": [
+    10000,
+    100000
+   ],
    "monate": {
     "2026-11": 142042,
     "2026-12": 25217
@@ -464,13 +474,18 @@
    "stufe": 1000000
   },
   "sessions": {
-   "gesamt": 230,
+   "danach": 10000,
+   "gesamt": 232,
    "geschaetzt": false,
+   "geschafft": [
+    100
+   ],
    "monate": {
     "2026-11": null,
-    "2026-12": 230
+    "2026-12": 232
    },
-   "seit": "2026-12-09"
+   "seit": "2026-12-09",
+   "stufe": 1000
   },
   "spiele": {
    "gesamt": 1,
@@ -482,26 +497,28 @@
    "seit": null
   },
   "stunden": {
-   "gesamt": 124.2,
+   "gesamt": 128.1,
    "geschaetzt": true,
    "monate": {
     "2026-11": null,
-    "2026-12": 124.2
+    "2026-12": 128.1
    },
    "seit": "2026-12-02"
   },
   "tokens": {
-   "gesamt": 8462892213,
+   "gesamt": 8710575486,
    "geschaetzt": false,
    "monate": {
     "2026-11": null,
-    "2026-12": 8462892213
+    "2026-12": 8710575486
    },
    "seit": "2026-12-02"
   },
   "umsatz": {
+   "danach": 10000,
    "gesamt": 0,
    "geschaetzt": false,
+   "geschafft": [],
    "monate": {
     "2026-11": null,
     "2026-12": 0
@@ -510,11 +527,11 @@
    "stufe": 100
   },
   "versionen": {
-   "gesamt": 39,
+   "gesamt": 41,
    "geschaetzt": false,
    "monate": {
     "2026-11": 0,
-    "2026-12": 39
+    "2026-12": 41
    },
    "seit": null
   }

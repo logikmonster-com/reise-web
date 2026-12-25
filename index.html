@@ -10,8 +10,8 @@
   <link rel="icon" href="assets/symbol.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/monsterform/monsterform.css?v=2920c682">
   <script src="assets/monsterform/monsterform-tageslicht.js?v=663cdcc3"></script>
-  <link rel="stylesheet" href="assets/reise.css?v=05f0d013">
-  <script src="assets/reise.js?v=51fd2ffe" defer></script>
+  <link rel="stylesheet" href="assets/reise.css?v=ed0c07e9">
+  <script src="assets/reise.js?v=a5d174d7" defer></script>
 </head>
 <body>
   <!-- Sanfte Wellen hinter der Seite, wie die lebendige Fläche von monsterform. -->
@@ -62,8 +62,22 @@
         <ul id="ziele"></ul>
       </section>
       <section aria-labelledby="t-meilensteine">
-        <h2 id="t-meilensteine">Meilensteine</h2>
-        <ol id="meilensteine"></ol>
+        <div class="zeile">
+          <h2 id="t-meilensteine">Meilensteine</h2>
+          <div class="blaettern" id="blaettern">
+            <button type="button" id="zurueck" aria-label="Voriger Monat">‹</button>
+            <button type="button" id="weiter" aria-label="Nächster Monat">›</button>
+          </div>
+        </div>
+        <div id="zeitstrahl">
+          <span class="nur-vorlesen" id="strahl-monat" aria-live="polite"></span>
+          <div id="strahl" tabindex="0" role="region" aria-label="Zeitstrahl, seitlich verschiebbar">
+            <div id="bahn">
+              <div id="monatsfelder" aria-hidden="true"></div>
+              <ol id="meilensteine"></ol>
+            </div>
+          </div>
+        </div>
       </section>
       <section aria-labelledby="t-zaehlung">
         <h2 id="t-zaehlung">So wird gezählt</h2>
