@@ -9,10 +9,10 @@
    }
   },
   "test": {
-   "gesamt": 14,
+   "gesamt": 20,
    "monate": {
     "2026-11": null,
-    "2026-12": 14
+    "2026-12": 20
    }
   }
  },
@@ -457,10 +457,10 @@
    "store_seit": null,
    "zahlen": {
     "issues": {
-     "gesamt": 84,
+     "gesamt": 85,
      "monate": {
       "2026-11": 0,
-      "2026-12": 84
+      "2026-12": 85
      }
     },
     "sessions": {
@@ -471,17 +471,17 @@
      }
     },
     "stunden": {
-     "gesamt": 37.5,
+     "gesamt": 38.6,
      "monate": {
       "2026-11": null,
-      "2026-12": 37.5
+      "2026-12": 38.6
      }
     },
     "tokens": {
-     "gesamt": 1581277126,
+     "gesamt": 1614326919,
      "monate": {
       "2026-11": null,
-      "2026-12": 1581277126
+      "2026-12": 1614326919
      }
     },
     "versionen": {
@@ -500,10 +500,10 @@
    "store_seit": null,
    "zahlen": {
     "issues": {
-     "gesamt": 31,
+     "gesamt": 32,
      "monate": {
       "2026-11": 0,
-      "2026-12": 31
+      "2026-12": 32
      }
     },
     "sessions": {
@@ -514,17 +514,17 @@
      }
     },
     "stunden": {
-     "gesamt": 15.5,
+     "gesamt": 16.6,
      "monate": {
       "2026-11": null,
-      "2026-12": 15.5
+      "2026-12": 16.6
      }
     },
     "tokens": {
-     "gesamt": 432173802,
+     "gesamt": 461149339,
      "monate": {
       "2026-11": null,
-      "2026-12": 432173802
+      "2026-12": 461149339
      }
     },
     "versionen": {
@@ -557,17 +557,17 @@
      }
     },
     "stunden": {
-     "gesamt": 26.7,
+     "gesamt": 27.8,
      "monate": {
       "2026-11": null,
-      "2026-12": 26.7
+      "2026-12": 27.8
      }
     },
     "tokens": {
-     "gesamt": 603112516,
+     "gesamt": 617352745,
      "monate": {
       "2026-11": null,
-      "2026-12": 603112516
+      "2026-12": 617352745
      }
     },
     "versionen": {
@@ -643,17 +643,17 @@
      }
     },
     "stunden": {
-     "gesamt": 50.5,
+     "gesamt": 50.7,
      "monate": {
       "2026-11": null,
-      "2026-12": 50.5
+      "2026-12": 50.7
      }
     },
     "tokens": {
-     "gesamt": 1218237372,
+     "gesamt": 1221827886,
      "monate": {
       "2026-11": null,
-      "2026-12": 1218237372
+      "2026-12": 1221827886
      }
     },
     "versionen": {
@@ -712,17 +712,17 @@
  "sessions_ohne_monat": 0,
  "stand": "2026-12-26",
  "tokens_geschrieben": {
-  "gesamt": 33358891,
+  "gesamt": 33989836,
   "monate": {
    "2026-11": null,
-   "2026-12": 33358891
+   "2026-12": 33989836
   }
  },
  "tokens_wert": {
-  "gesamt": 368744,
+  "gesamt": 373685,
   "monate": {
    "2026-11": null,
-   "2026-12": 368744
+   "2026-12": 373685
   }
  },
  "zahlen": {
@@ -737,7 +737,7 @@
   },
   "downloads": {
    "danach": 1000,
-   "gesamt": 14,
+   "gesamt": 20,
    "geschaetzt": false,
    "geschafft": [
     1,
@@ -745,17 +745,17 @@
    ],
    "monate": {
     "2026-11": null,
-    "2026-12": 14
+    "2026-12": 20
    },
    "seit": null,
    "stufe": 100
   },
   "issues": {
-   "gesamt": 435,
+   "gesamt": 437,
    "geschaetzt": false,
    "monate": {
     "2026-11": 0,
-    "2026-12": 435
+    "2026-12": 437
    },
    "seit": null
   },
@@ -792,20 +792,20 @@
    "seit": null
   },
   "stunden": {
-   "gesamt": 131.8,
+   "gesamt": 133.0,
    "geschaetzt": true,
    "monate": {
     "2026-11": null,
-    "2026-12": 131.8
+    "2026-12": 133.0
    },
    "seit": "2026-12-02"
   },
   "tokens": {
-   "gesamt": 8966840174,
+   "gesamt": 9046696247,
    "geschaetzt": false,
    "monate": {
     "2026-11": null,
-    "2026-12": 8966840174
+    "2026-12": 9046696247
    },
    "seit": "2026-12-02"
   },
