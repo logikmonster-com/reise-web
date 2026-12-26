@@ -11,6 +11,11 @@
 /* Wellenfarben von monsterform (zart, zart2) und der Kopf der Vorlage
    „Ankerplatz testen“, je Tageszeit wie in monsterform.css. */
 :root, :root[data-tageszeit="mittag"] { --zart: #e3e5cf; --zart2: #d3d9ba; --kopf: #23607a; --auf-kopf: #ffffff; --gischt: #9dbbc8; }
+/* Farben der Linien auf dem Zeitstrahl, in dieser Reihenfolge auch bei Farbschwäche
+   unterscheidbar (geprüft auf --grund, je mindestens 3:1). Ab der neunten von vorn. */
+:root { --linie-1: #257de0; --linie-2: #d9540f; --linie-3: #00917a; --linie-4: #b07800; --linie-5: #d64f8a; --linie-6: #008a17; --linie-7: #6a4ce2; --linie-8: #d93a3c; }
+:root[data-tageszeit="abend"] { --linie-1: #338ced; --linie-2: #e76624; --linie-3: #00a888; --linie-4: #d28e05; --linie-5: #e24d8b; --linie-6: #0aac23; --linie-7: #9887ef; --linie-8: #eb6263; }
+@media (prefers-color-scheme: dark) { :root, :root[data-tageszeit] { --linie-1: #338ced; --linie-2: #e76624; --linie-3: #00a888; --linie-4: #d28e05; --linie-5: #e24d8b; --linie-6: #0aac23; --linie-7: #9887ef; --linie-8: #eb6263; } }
 @media (prefers-color-scheme: light) { :root[data-tageszeit="morgen"] { --zart: #cfe0e8; --zart2: #b9d1dd; --kopf: #1d6a85; --leise: #42545e; --akzent-text: #14566d; } }
 :root[data-tageszeit="abend"] { --zart: #262b3e; --zart2: #30374f; --kopf: #30374f; --auf-kopf: #f2eadc; --gischt: #4a5578; }
 @media (prefers-color-scheme: dark) {
@@ -81,8 +86,9 @@ details[open] summary::after { content: "▴"; }
 .kachel li span:last-child { text-align: end; font-variant-numeric: tabular-nums; }
 
 /* Säulen: Meter von unten bis zum nächsten Ziel, leere Bahn im selben Ton.
-   Rechts daneben Striche für geschaffte Ziele und das übernächste. */
-.saeulen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--abstand-xl) var(--abstand-s); margin: 0; padding: 0; list-style: none; }
+   Rechts daneben Striche für geschaffte Ziele und das übernächste.
+   Schmal: untereinander, der Text rechts neben der Säule. Ab 32rem: drei nebeneinander. */
+.saeulen { display: grid; gap: var(--abstand-xl) var(--abstand-s); margin: 0; padding: 0; list-style: none; }
 .saeulen li { position: relative; display: flex; flex-direction: column; margin: 0; font-size: var(--schrift-hinweis); line-height: var(--schrift-hinweis-zeile); }
 .saeulen .wert { font-size: 1.375rem; font-weight: var(--schrift-zahl-gewicht); line-height: 1.3; }
 .messung { position: relative; height: var(--saeule-hoehe); margin: var(--abstand-s) 0 var(--abstand-xs); }
@@ -100,7 +106,11 @@ details[open] summary::after { content: "▴"; }
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--akzent) 45%, transparent); /* auch vor den Wellen sichtbar */
 }
 .saeule span { position: absolute; inset: auto 0 0; border-radius: 0.25rem 0.25rem 0 0; background: var(--akzent); transition: height var(--bewegung-seite) ease-out; }
-@media (min-width: 48rem) { .saeulen { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 32rem) { .saeulen { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--abstand-m); } }
+@media (max-width: 31.99rem) {
+  .saeulen li { justify-content: center; min-height: var(--saeule-hoehe); padding-inline-start: calc(50% + var(--abstand-s)); }
+  .saeulen .messung { position: absolute; inset: 0 auto auto 0; width: 50%; margin: 0; }
+}
 #kosten { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); margin-top: var(--abstand-xl); }
 .saeulen .name { font-weight: var(--schrift-knopf-gewicht); }
 .leise { color: var(--leise); }
@@ -111,7 +121,7 @@ details[open] summary::after { content: "▴"; }
 #ziele .zeichen { color: var(--akzent-text); font-weight: 800; }
 #ziele div span { display: block; font-size: var(--schrift-hinweis); line-height: var(--schrift-hinweis-zeile); }
 
-/* Zeitstrahl: alle Monate gleich lang, seitlich verschiebbar. --karten ist die
+/* Zeitstrahl: alle Monate gleich lang, seitlich verschiebbar, die Firma unten. --karten ist die
    Höhe der höchsten Karte (reise.js), damit beim Aufklappen nichts springt. */
 .blaettern { display: flex; gap: var(--abstand-xs); align-self: flex-end; }
 .blaettern button {
@@ -122,16 +132,13 @@ details[open] summary::after { content: "▴"; }
 }
 .blaettern button[aria-disabled="true"] { opacity: 0.4; cursor: default; }
 #strahl {
-  --monat-breite: 52rem; --kopf-hoehe: 2.5rem; --stiel: 1.5rem;
-  --achse: calc(var(--kopf-hoehe) + var(--karten, 0px) + var(--stiel));
+  --monat-breite: 52rem; --ebene: 2.25rem; /* = MONAT und EBENE in reise.js */
+  --kopf-hoehe: 2.5rem; --stiel: 2rem;
+  --oben: calc(var(--kopf-hoehe) + var(--karten, 0px) + var(--stiel));
   overflow: auto hidden; overscroll-behavior-x: contain;
   background: var(--grund); border: 1px solid var(--linie); border-radius: var(--rundung-flaeche);
 }
-#bahn { position: relative; width: calc(var(--monate) * var(--monat-breite)); height: calc(var(--achse) + 3.5rem); }
-/* Die Linie: durchgezogen bis heute, danach gestrichelt. */
-#bahn::before, #bahn::after { content: ""; position: absolute; top: calc(var(--achse) - 1px); height: 0; border-top: 2px solid var(--akzent); }
-#bahn::before { left: 0; width: calc(var(--heute) * var(--monat-breite)); }
-#bahn::after { left: calc(var(--heute) * var(--monat-breite)); right: 0; border-top-style: dashed; opacity: 0.5; }
+#bahn { position: relative; min-width: calc(var(--monate) * var(--monat-breite)); height: calc(var(--oben) + var(--hoch) + 2.75rem); }
 .monat {
   position: absolute; inset-block: 0; left: calc(var(--stelle) * var(--monat-breite)); width: var(--monat-breite);
   border-inline-end: 1px solid var(--linie);
@@ -140,33 +147,52 @@ details[open] summary::after { content: "▴"; }
 .monat span { position: sticky; left: 0; display: inline-block; padding-inline: var(--abstand-m); }
 .monat i { font-style: normal; font-weight: var(--schrift-text-gewicht); }
 .monat:last-child { border: 0; }
+/* Die Linien als ein Bild in rem, darüber Namen, Tage und Punkte. */
+#netz, #namen { position: absolute; top: var(--oben); left: 0; pointer-events: none; }
+#netz svg { display: block; overflow: visible; fill: none; stroke-width: 0.16; stroke-linecap: round; stroke-linejoin: round; }
+#netz .firma { stroke-width: 0.22; }
+#netz .blass { opacity: 0.45; }
+#namen span {
+  position: absolute; display: flex; align-items: center; gap: 0.25rem; white-space: nowrap;
+  font-size: var(--schrift-klein); font-weight: 700; line-height: 1rem;
+  text-shadow: 0 0 2px var(--grund), 0 0 2px var(--grund), 0 0 4px var(--grund);
+}
+#namen .anfang { transform: translateY(-1.55rem); }
+#namen .ende { transform: translateY(-50%); }
+#namen .anfang::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--farbe); }
+#tage span {
+  position: absolute; top: calc(var(--oben) + var(--hoch) + 0.9rem); transform: translateX(-50%);
+  color: var(--leise); font-size: var(--schrift-klein); font-weight: var(--schrift-klein-gewicht); line-height: 1.3;
+}
+#tage .gewaehlt { color: var(--akzent-text); font-weight: 800; }
 #meilensteine { margin: 0; padding: 0; list-style: none; }
-#meilensteine li { position: absolute; top: var(--achse); left: calc(var(--stelle) * var(--monat-breite)); margin: 0; }
-/* Ein Tag ist 1,68 rem breit: Die Knöpfe zweier Tage nebeneinander berühren sich gerade nicht. */
+#meilensteine li { position: absolute; top: calc(var(--oben) + var(--y)); left: var(--x); margin: 0; }
+/* Ein Tag ist mindestens 1,68 rem breit und eine Ebene 2,25 rem hoch: Knöpfe berühren sich gerade nicht. */
 #meilensteine button {
-  position: absolute; z-index: 1; left: -0.8rem; top: -1.5rem; width: 1.6rem; height: 4.5rem; padding: 0;
+  position: absolute; z-index: 1; left: -0.8rem; top: calc(var(--ebene) / -2); width: 1.6rem; height: var(--ebene); padding: 0;
   border: 0; background: none; color: var(--text); font: inherit; cursor: pointer;
 }
 .punkt {
-  position: absolute; left: 50%; top: 1.5rem; display: grid; place-items: center; width: 1.125rem; height: 1.125rem;
-  border-radius: 50%; background: var(--akzent); color: var(--auf-akzent); box-shadow: 0 0 0 2px var(--grund);
-  font-size: var(--schrift-klein); font-weight: 800; line-height: 1;
+  position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 0.8rem; height: 0.8rem;
+  border-radius: 50%; background: var(--farbe);
+  font-size: var(--schrift-klein); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums;
   transform: translate(-50%, -50%); transition: transform var(--bewegung-kurz) ease-out;
 }
-.tag { position: absolute; inset: 2.35rem 0 auto; color: var(--leise); font-size: var(--schrift-klein); font-weight: var(--schrift-klein-gewicht); line-height: 1.3; text-align: center; }
+.punkt.mehrere { width: 1.25rem; height: 1.25rem; border: 0.15rem solid var(--farbe); background: var(--grund); }
+.flagge { position: absolute; left: 50%; bottom: calc(50% + 0.45rem); font-size: 1rem; line-height: 1; transform: translateX(-10%); }
 .offen .punkt { transform: translate(-50%, -50%) scale(1.25); }
-.offen .tag { color: var(--akzent-text); font-weight: 800; }
-#meilensteine li::before { content: ""; position: absolute; left: -1px; bottom: 0; width: 2px; height: var(--stiel); background: var(--akzent); opacity: 0; }
-#meilensteine .offen::before { opacity: 1; }
+/* Der Stiel vom Punkt hinauf zur Karte. */
+#meilensteine .offen::before { content: ""; position: absolute; left: -1px; bottom: 0; width: 2px; height: calc(var(--y) + var(--stiel)); background: var(--farbe); }
 .karte {
-  position: absolute; bottom: var(--stiel); width: min(20rem, 100vw - 2 * min(var(--rand), 6vw) - 1.25rem); padding: var(--abstand-s) var(--abstand-m);
-  background: var(--flaeche); border: 1px solid var(--schleier-rand); border-bottom: 2px solid var(--akzent); border-radius: var(--rundung-klein);
+  position: absolute; z-index: 2; bottom: calc(var(--y) + var(--stiel)); width: min(20rem, 100vw - 2 * min(var(--rand), 6vw) - 1.25rem); padding: var(--abstand-s) var(--abstand-m);
+  background: var(--flaeche); border: 1px solid var(--schleier-rand); border-bottom: 2px solid var(--farbe); border-radius: var(--rundung-klein);
   font-size: var(--schrift-hinweis); line-height: var(--schrift-hinweis-zeile); hyphens: manual; overflow-wrap: anywhere;
   visibility: hidden; opacity: 0; transform: translateY(0.5rem);
 }
 .offen .karte { visibility: visible; opacity: 1; transform: none; transition: opacity var(--bewegung-kurz), transform var(--bewegung-kurz) ease-out; }
-.karte time { display: block; color: var(--leise); font-weight: var(--schrift-hinweis-gewicht); }
 .karte p { margin: 0; font-size: inherit; line-height: inherit; text-wrap: pretty; }
+.karte .wann { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--abstand-s); }
+.karte time { color: var(--leise); font-weight: var(--schrift-hinweis-gewicht); }
 .karte p + p { margin-top: var(--abstand-xxs); padding-top: var(--abstand-xxs); border-top: 1px solid var(--linie); }
 #zaehlung { padding-inline-start: var(--abstand-m); max-width: 38rem; }
 
@@ -175,5 +201,7 @@ details[open] summary::after { content: "▴"; }
   .wellen, header svg { display: none; }
   .saeule { border: 1px solid CanvasText; }
   .striche path { stroke: CanvasText; }
+  #netz path { stroke: CanvasText !important; }
   .saeule span, .punkt { background: Highlight; forced-color-adjust: none; }
+  .punkt.mehrere { background: Canvas; border-color: Highlight; color: CanvasText; }
 }

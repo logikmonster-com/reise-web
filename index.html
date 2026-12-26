@@ -10,8 +10,8 @@
   <link rel="icon" href="assets/symbol.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/monsterform/monsterform.css?v=2920c682">
   <script src="assets/monsterform/monsterform-tageslicht.js?v=663cdcc3"></script>
-  <link rel="stylesheet" href="assets/reise.css?v=ed0c07e9">
-  <script src="assets/reise.js?v=a5d174d7" defer></script>
+  <link rel="stylesheet" href="assets/reise.css?v=a739373d">
+  <script src="assets/reise.js?v=7cb7c801" defer></script>
 </head>
 <body>
   <!-- Sanfte Wellen hinter der Seite, wie die lebendige Fläche von monsterform. -->
@@ -71,9 +71,13 @@
         </div>
         <div id="zeitstrahl">
           <span class="nur-vorlesen" id="strahl-monat" aria-live="polite"></span>
+          <ul class="nur-vorlesen" id="linien" aria-label="Linien auf dem Zeitstrahl"></ul>
           <div id="strahl" tabindex="0" role="region" aria-label="Zeitstrahl, seitlich verschiebbar">
             <div id="bahn">
               <div id="monatsfelder" aria-hidden="true"></div>
+              <div id="netz" aria-hidden="true"></div>
+              <div id="namen" aria-hidden="true"></div>
+              <div id="tage" aria-hidden="true"></div>
               <ol id="meilensteine"></ol>
             </div>
           </div>

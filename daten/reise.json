@@ -9,10 +9,10 @@
    }
   },
   "test": {
-   "gesamt": 13,
+   "gesamt": 14,
    "monate": {
     "2026-11": null,
-    "2026-12": 13
+    "2026-12": 14
    }
   }
  },
@@ -33,10 +33,10 @@
    }
   },
   "entwicklerkonten": {
-   "gesamt": 12227,
+   "gesamt": 14565,
    "monate": {
     "2026-11": null,
-    "2026-12": 12227
+    "2026-12": 14565
    }
   },
   "geraete": {
@@ -47,62 +47,359 @@
    }
   }
  },
+ "linien": [
+  {
+   "bis": null,
+   "meilensteine": [],
+   "name": "Ankerplatz",
+   "versionen": [
+    {
+     "builds": [
+      {
+       "build": 100,
+       "datum": "2026-12-09",
+       "kanal": "testflight"
+      }
+     ],
+     "datum": "2026-12-09",
+     "version": "0.1.0"
+    },
+    {
+     "builds": [
+      {
+       "build": 106,
+       "datum": "2026-12-09",
+       "kanal": "testflight"
+      },
+      {
+       "build": 119,
+       "datum": "2026-12-10",
+       "kanal": "testflight"
+      },
+      {
+       "build": 149,
+       "datum": "2026-12-13",
+       "kanal": "testflight"
+      }
+     ],
+     "datum": "2026-12-09",
+     "version": "0.1.1"
+    },
+    {
+     "builds": [
+      {
+       "build": 299,
+       "datum": "2026-12-19",
+       "kanal": "testflight"
+      },
+      {
+       "build": 1,
+       "datum": "2026-12-19",
+       "kanal": "play"
+      }
+     ],
+     "datum": "2026-12-19",
+     "version": "0.2.0"
+    }
+   ],
+   "von": "2026-12-03"
+  },
+  {
+   "bis": null,
+   "meilensteine": [],
+   "name": "Courtfunk",
+   "versionen": [
+    {
+     "builds": [
+      {
+       "build": 45,
+       "datum": "2026-12-13",
+       "kanal": "testflight"
+      },
+      {
+       "build": 62,
+       "datum": "2026-12-15",
+       "kanal": "testflight"
+      }
+     ],
+     "datum": "2026-12-13",
+     "version": "0.1.0"
+    },
+    {
+     "builds": [
+      {
+       "build": 82,
+       "datum": "2026-12-15",
+       "kanal": "testflight"
+      }
+     ],
+     "datum": "2026-12-15",
+     "version": "0.2.0"
+    },
+    {
+     "builds": [
+      {
+       "build": 115,
+       "datum": "2026-12-19",
+       "kanal": "testflight"
+      },
+      {
+       "build": 1,
+       "datum": "2026-12-19",
+       "kanal": "play"
+      }
+     ],
+     "datum": "2026-12-19",
+     "version": "0.3.0"
+    },
+    {
+     "builds": [
+      {
+       "build": 131,
+       "datum": "2026-12-20",
+       "kanal": "testflight"
+      },
+      {
+       "build": 2,
+       "datum": "2026-12-20",
+       "kanal": "play"
+      }
+     ],
+     "datum": "2026-12-20",
+     "version": "0.3.1"
+    }
+   ],
+   "von": "2026-12-09"
+  },
+  {
+   "bis": null,
+   "meilensteine": [],
+   "name": "monsterform",
+   "versionen": [
+    {
+     "builds": [],
+     "datum": "2026-12-15",
+     "version": "0.1.0"
+    },
+    {
+     "builds": [],
+     "datum": "2026-12-15",
+     "version": "0.2.0"
+    },
+    {
+     "builds": [],
+     "datum": "2026-12-15",
+     "version": "0.3.0"
+    },
+    {
+     "builds": [],
+     "datum": "2026-12-15",
+     "version": "0.4.0"
+    },
+    {
+     "builds": [],
+     "datum": "2026-12-15",
+     "version": "0.5.0"
+    },
+    {
+     "builds": [],
+     "datum": "2026-12-16",
+     "version": "0.6.0"
+    },
+    {
+     "builds": [],
+     "datum": "2026-12-17",
+     "version": "0.7.0"
+    },
+    {
+     "builds": [],
+     "datum": "2026-12-18",
+     "version": "0.8.0"
+    },
+    {
+     "builds": [],
+     "datum": "2026-12-19",
+     "version": "0.8.1"
+    },
+    {
+     "builds": [],
+     "datum": "2026-12-19",
+     "version": "0.9.0"
+    }
+   ],
+   "von": "2026-12-14"
+  },
+  {
+   "bis": null,
+   "meilensteine": [],
+   "name": "monsterwerk",
+   "versionen": [
+    {
+     "builds": [],
+     "datum": "2026-12-16",
+     "version": "0.1.0"
+    },
+    {
+     "builds": [],
+     "datum": "2026-12-17",
+     "version": "0.2.0"
+    },
+    {
+     "builds": [],
+     "datum": "2026-12-17",
+     "version": "0.3.0"
+    },
+    {
+     "builds": [],
+     "datum": "2026-12-17",
+     "version": "0.4.0"
+    },
+    {
+     "builds": [],
+     "datum": "2026-12-17",
+     "version": "0.5.0"
+    },
+    {
+     "builds": [],
+     "datum": "2026-12-17",
+     "version": "0.6.0"
+    },
+    {
+     "builds": [],
+     "datum": "2026-12-17",
+     "version": "0.7.0"
+    },
+    {
+     "builds": [],
+     "datum": "2026-12-17",
+     "version": "0.8.0"
+    },
+    {
+     "builds": [],
+     "datum": "2026-12-18",
+     "version": "0.9.0"
+    },
+    {
+     "builds": [],
+     "datum": "2026-12-18",
+     "version": "0.10.0"
+    },
+    {
+     "builds": [],
+     "datum": "2026-12-18",
+     "version": "0.11.0"
+    },
+    {
+     "builds": [],
+     "datum": "2026-12-18",
+     "version": "0.12.0"
+    },
+    {
+     "builds": [],
+     "datum": "2026-12-18",
+     "version": "0.13.0"
+    },
+    {
+     "builds": [],
+     "datum": "2026-12-21",
+     "version": "0.14.0"
+    },
+    {
+     "builds": [],
+     "datum": "2026-12-21",
+     "version": "0.15.0"
+    },
+    {
+     "builds": [],
+     "datum": "2026-12-21",
+     "version": "0.16.0"
+    },
+    {
+     "builds": [],
+     "datum": "2026-12-22",
+     "version": "0.17.0"
+    },
+    {
+     "builds": [],
+     "datum": "2026-12-23",
+     "version": "0.18.0"
+    },
+    {
+     "builds": [],
+     "datum": "2026-12-23",
+     "version": "0.19.0"
+    },
+    {
+     "builds": [],
+     "datum": "2026-12-24",
+     "version": "0.20.0"
+    },
+    {
+     "builds": [],
+     "datum": "2026-12-25",
+     "version": "0.21.0"
+    },
+    {
+     "builds": [],
+     "datum": "2026-12-26",
+     "version": "0.22.0"
+    }
+   ],
+   "von": "2026-12-16"
+  },
+  {
+   "bis": null,
+   "meilensteine": [],
+   "name": "Kaderform",
+   "versionen": [],
+   "von": "2026-12-20"
+  },
+  {
+   "bis": null,
+   "meilensteine": [],
+   "name": "Heistwerk",
+   "versionen": [
+    {
+     "builds": [
+      {
+       "build": 51,
+       "datum": "2026-12-23",
+       "kanal": "testflight"
+      }
+     ],
+     "datum": "2026-12-23",
+     "version": "0.1.0"
+    },
+    {
+     "builds": [
+      {
+       "build": 65,
+       "datum": "2026-12-24",
+       "kanal": "testflight"
+      }
+     ],
+     "datum": "2026-12-24",
+     "version": "0.2.0"
+    },
+    {
+     "builds": [
+      {
+       "build": 82,
+       "datum": "2026-12-25",
+       "kanal": "testflight"
+      }
+     ],
+     "datum": "2026-12-25",
+     "version": "0.3.0"
+    }
+   ],
+   "von": "2026-12-21"
+  }
+ ],
  "meilensteine": [
   {
    "datum": "2026-11-28",
    "text": "Das neue MacBook Air ist da."
-  },
-  {
-   "datum": "2026-12-09",
-   "text": "Ankerplatz 0.1.0 (Build 100) ist bei TestFlight."
-  },
-  {
-   "datum": "2026-12-09",
-   "text": "Ankerplatz 0.1.1 (Build 106) ist bei TestFlight."
-  },
-  {
-   "datum": "2026-12-10",
-   "text": "Ankerplatz 0.1.1 (Build 119) ist bei TestFlight."
-  },
-  {
-   "datum": "2026-12-13",
-   "text": "Courtfunk 0.1.0 (Build 45) ist bei TestFlight."
-  },
-  {
-   "datum": "2026-12-13",
-   "text": "Ankerplatz 0.1.1 (Build 149) ist bei TestFlight."
-  },
-  {
-   "datum": "2026-12-15",
-   "text": "Courtfunk 0.1.0 (Build 62) ist bei TestFlight."
-  },
-  {
-   "datum": "2026-12-15",
-   "text": "Courtfunk 0.2.0 (Build 82) ist bei TestFlight."
-  },
-  {
-   "datum": "2026-12-19",
-   "text": "Courtfunk 0.3.0 ist bei TestFlight (Build 115) und Google Play (Build 1)."
-  },
-  {
-   "datum": "2026-12-19",
-   "text": "Ankerplatz 0.2.0 ist bei TestFlight (Build 299) und Google Play (Build 1)."
-  },
-  {
-   "datum": "2026-12-20",
-   "text": "Courtfunk 0.3.1 ist bei TestFlight (Build 131) und Google Play (Build 2)."
-  },
-  {
-   "datum": "2026-12-23",
-   "text": "Heistwerk 0.1.0 (Build 51) ist bei TestFlight."
-  },
-  {
-   "datum": "2026-12-24",
-   "text": "Heistwerk 0.2.0 (Build 65) ist bei TestFlight."
-  },
-  {
-   "datum": "2026-12-25",
-   "text": "Heistwerk 0.3.0 (Build 82) ist bei TestFlight."
   }
  ],
  "monate": [
@@ -117,31 +414,31 @@
    "store_seit": null,
    "zahlen": {
     "issues": {
-     "gesamt": 141,
+     "gesamt": 142,
      "monate": {
       "2026-11": 0,
-      "2026-12": 141
+      "2026-12": 142
      }
     },
     "sessions": {
-     "gesamt": 164,
+     "gesamt": 166,
      "monate": {
       "2026-11": null,
-      "2026-12": 164
+      "2026-12": 166
      }
     },
     "stunden": {
-     "gesamt": 28.9,
+     "gesamt": 29.2,
      "monate": {
       "2026-11": null,
-      "2026-12": 28.9
+      "2026-12": 29.2
      }
     },
     "tokens": {
-     "gesamt": 1166209310,
+     "gesamt": 1171533370,
      "monate": {
       "2026-11": null,
-      "2026-12": 1166209310
+      "2026-12": 1171533370
      }
     },
     "versionen": {
@@ -160,31 +457,31 @@
    "store_seit": null,
    "zahlen": {
     "issues": {
-     "gesamt": 81,
+     "gesamt": 84,
      "monate": {
       "2026-11": 0,
-      "2026-12": 81
+      "2026-12": 84
      }
     },
     "sessions": {
-     "gesamt": 64,
+     "gesamt": 65,
      "monate": {
       "2026-11": null,
-      "2026-12": 64
+      "2026-12": 65
      }
     },
     "stunden": {
-     "gesamt": 35.4,
+     "gesamt": 37.5,
      "monate": {
       "2026-11": null,
-      "2026-12": 35.4
+      "2026-12": 37.5
      }
     },
     "tokens": {
-     "gesamt": 1536549908,
+     "gesamt": 1581277126,
      "monate": {
       "2026-11": null,
-      "2026-12": 1536549908
+      "2026-12": 1581277126
      }
     },
     "versionen": {
@@ -203,10 +500,10 @@
    "store_seit": null,
    "zahlen": {
     "issues": {
-     "gesamt": 28,
+     "gesamt": 31,
      "monate": {
       "2026-11": 0,
-      "2026-12": 28
+      "2026-12": 31
      }
     },
     "sessions": {
@@ -217,17 +514,17 @@
      }
     },
     "stunden": {
-     "gesamt": 12.5,
+     "gesamt": 15.5,
      "monate": {
       "2026-11": null,
-      "2026-12": 12.5
+      "2026-12": 15.5
      }
     },
     "tokens": {
-     "gesamt": 375509731,
+     "gesamt": 432173802,
      "monate": {
       "2026-11": null,
-      "2026-12": 375509731
+      "2026-12": 432173802
      }
     },
     "versionen": {
@@ -246,31 +543,31 @@
    "store_seit": null,
    "zahlen": {
     "issues": {
-     "gesamt": 39,
+     "gesamt": 42,
      "monate": {
       "2026-11": 0,
-      "2026-12": 39
+      "2026-12": 42
      }
     },
     "sessions": {
-     "gesamt": 4,
+     "gesamt": 6,
      "monate": {
       "2026-11": null,
-      "2026-12": 4
+      "2026-12": 6
      }
     },
     "stunden": {
-     "gesamt": 25.1,
+     "gesamt": 26.7,
      "monate": {
       "2026-11": null,
-      "2026-12": 25.1
+      "2026-12": 26.7
      }
     },
     "tokens": {
-     "gesamt": 563934724,
+     "gesamt": 603112516,
      "monate": {
       "2026-11": null,
-      "2026-12": 563934724
+      "2026-12": 603112516
      }
     },
     "versionen": {
@@ -289,10 +586,10 @@
    "store_seit": null,
    "zahlen": {
     "issues": {
-     "gesamt": 58,
+     "gesamt": 59,
      "monate": {
       "2026-11": 0,
-      "2026-12": 58
+      "2026-12": 59
      }
     },
     "sessions": {
@@ -303,17 +600,17 @@
      }
     },
     "stunden": {
-     "gesamt": 18.1,
+     "gesamt": 18.3,
      "monate": {
       "2026-11": null,
-      "2026-12": 18.1
+      "2026-12": 18.3
      }
     },
     "tokens": {
-     "gesamt": 778281941,
+     "gesamt": 781769740,
      "monate": {
       "2026-11": null,
-      "2026-12": 778281941
+      "2026-12": 781769740
      }
     },
     "versionen": {
@@ -332,10 +629,10 @@
    "store_seit": null,
    "zahlen": {
     "issues": {
-     "gesamt": 73,
+     "gesamt": 77,
      "monate": {
       "2026-11": 0,
-      "2026-12": 73
+      "2026-12": 77
      }
     },
     "sessions": {
@@ -346,24 +643,24 @@
      }
     },
     "stunden": {
-     "gesamt": 47.2,
+     "gesamt": 50.5,
      "monate": {
       "2026-11": null,
-      "2026-12": 47.2
+      "2026-12": 50.5
      }
     },
     "tokens": {
-     "gesamt": 1151836722,
+     "gesamt": 1218237372,
      "monate": {
       "2026-11": null,
-      "2026-12": 1151836722
+      "2026-12": 1218237372
      }
     },
     "versionen": {
-     "gesamt": 21,
+     "gesamt": 22,
      "monate": {
       "2026-11": 0,
-      "2026-12": 21
+      "2026-12": 22
      }
     }
    }
@@ -413,19 +710,19 @@
   }
  ],
  "sessions_ohne_monat": 0,
- "stand": "2026-12-25",
+ "stand": "2026-12-26",
  "tokens_geschrieben": {
-  "gesamt": 32321637,
+  "gesamt": 33358891,
   "monate": {
    "2026-11": null,
-   "2026-12": 32321637
+   "2026-12": 33358891
   }
  },
  "tokens_wert": {
-  "gesamt": 357923,
+  "gesamt": 368744,
   "monate": {
    "2026-11": null,
-   "2026-12": 357923
+   "2026-12": 368744
   }
  },
  "zahlen": {
@@ -440,7 +737,7 @@
   },
   "downloads": {
    "danach": 1000,
-   "gesamt": 13,
+   "gesamt": 14,
    "geschaetzt": false,
    "geschafft": [
     1,
@@ -448,45 +745,39 @@
    ],
    "monate": {
     "2026-11": null,
-    "2026-12": 13
+    "2026-12": 14
    },
    "seit": null,
    "stufe": 100
   },
   "issues": {
-   "gesamt": 420,
+   "gesamt": 435,
    "geschaetzt": false,
    "monate": {
     "2026-11": 0,
-    "2026-12": 420
+    "2026-12": 435
    },
    "seit": null
   },
   "kosten": {
-   "danach": 10000000,
-   "gesamt": 167259,
+   "gesamt": 169597,
    "geschaetzt": false,
-   "geschafft": [
-    10000,
-    100000
-   ],
    "monate": {
     "2026-11": 142042,
-    "2026-12": 25217
+    "2026-12": 27555
    },
-   "seit": null,
-   "stufe": 1000000
+   "seit": null
   },
   "sessions": {
    "danach": 10000,
-   "gesamt": 232,
+   "gesamt": 237,
    "geschaetzt": false,
    "geschafft": [
     100
    ],
    "monate": {
     "2026-11": null,
-    "2026-12": 232
+    "2026-12": 237
    },
    "seit": "2026-12-09",
    "stufe": 1000
@@ -501,20 +792,20 @@
    "seit": null
   },
   "stunden": {
-   "gesamt": 128.5,
+   "gesamt": 131.8,
    "geschaetzt": true,
    "monate": {
     "2026-11": null,
-    "2026-12": 128.5
+    "2026-12": 131.8
    },
    "seit": "2026-12-02"
   },
   "tokens": {
-   "gesamt": 8751058584,
+   "gesamt": 8966840174,
    "geschaetzt": false,
    "monate": {
     "2026-11": null,
-    "2026-12": 8751058584
+    "2026-12": 8966840174
    },
    "seit": "2026-12-02"
   },
@@ -531,11 +822,11 @@
    "stufe": 100
   },
   "versionen": {
-   "gesamt": 41,
+   "gesamt": 42,
    "geschaetzt": false,
    "monate": {
     "2026-11": 0,
-    "2026-12": 41
+    "2026-12": 42
    },
    "seit": null
   }

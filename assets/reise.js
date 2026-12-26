@@ -14,6 +14,7 @@
   var KANAELE = { test: "Test", store: "Stores" };
   var TESTPHASE = "Testphase, nur iPhone";
   var FEHLT = "nicht eingetragen";
+  var FIRMA = "logikmonster";
 
   function el(name, klasse, text) {
     var e = document.createElement(name);
@@ -142,7 +143,8 @@
   function apps(d) {
     var alle = d.projekte.filter(function (p) { return p.stand; });
     var fertig = alle.filter(function (p) { return p.stand === "store"; });
-    var offen = alle.filter(function (p) { return p.stand !== "store"; });
+    var eingestellt = d.linien.filter(function (l) { return l.bis; }).map(function (l) { return l.name; });
+    var offen = alle.filter(function (p) { return p.stand !== "store" && eingestellt.indexOf(p.name) < 0; });
     function art(p) { return p.art === "spiel" ? "Spiel" : "App"; }
     kachel(id("apps"), "h3", "In den App Stores", ganz.format(fertig.length),
       fertig.length ? (d.beispiel ? "Beispiel" : "") : "Noch keine. Das kommt.",
@@ -161,7 +163,7 @@
         + "Die Striche zeigen, was schon geschafft ist, und oben, was danach kommt.";
     var liste = id("zahlen");
     liste.replaceChildren();
-    ["downloads", "umsatz", "kosten", "sessions"].forEach(function (k) {
+    ["downloads", "umsatz", "sessions"].forEach(function (k) {
       var z = d.zahlen[k];
       var wert = von(z);
       var zusatz = [];
@@ -233,6 +235,10 @@
     Object.keys(ARTEN).forEach(function (a) { reihe("Kosten " + ARTEN[a], "kosten", d.kosten_arten[a]); });
   }
 
+  function zielName(z) {
+    return wertText(z.zahl, z.ziel) + " " + (GELD[z.zahl] ? NAMEN[z.zahl][0] : NAMEN[z.zahl][z.ziel === 1 ? 1 : 0]);
+  }
+
   function ziele(d) {
     var liste = id("ziele");
     if (!d.ziele.length) {
@@ -242,8 +248,7 @@
     d.ziele.forEach(function (z) {
       var li = el("li");
       var text = el("div");
-      var name = GELD[z.zahl] ? NAMEN[z.zahl][0] : NAMEN[z.zahl][z.ziel === 1 ? 1 : 0];
-      text.append(el("strong", "", wertText(z.zahl, z.ziel) + " " + name));
+      text.append(el("strong", "", zielName(z)));
       if (z.belohnung) text.append(el("span", "", "🎁 " + z.belohnung));
       text.append(el("span", "leise", z.erreicht ? "Erreicht am " + tag(z.erreicht)
         : z.ziel === d.zahlen[z.zahl].stufe ? "Als Nächstes dran" : "Kommt danach"));
@@ -252,109 +257,308 @@
     });
   }
 
-  // Zeitstrahl: je Tag mit Meilensteinen ein Punkt genau an seinem Tag. Die Texte
-  // klappen auf, mit der Maus, durch Tippen oder mit der Tastatur. Einer ist immer
-  // offen, am Anfang der neueste: So sieht man auch ohne Maus, was dahintersteckt.
+  // Zeitstrahl (W73): Unten läuft die Firma, jede Linie zweigt an ihrem Starttag
+  // direkt von ihr ab. Die neueste liegt gleich über der Firma, alle anderen
+  // rutschen an diesem Tag eine Ebene höher. Alles in rem ab dem linken Rand.
+  var MONAT = 52, EBENE = 2.25, BOGEN = 1.2;    // MONAT = --monat-breite, EBENE = --ebene
+  function sanft(t) { return t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t); }
+  // Wie hoch Linie i bei x liegt: 0 ist die Firma. linien: [{ von, bis }], bis null = läuft.
+  function hoehe(linien, i, x) {
+    if (i < 0) return 0;
+    var h = 0;
+    for (var j = i; j < linien.length; j++) {
+      h += sanft((x - linien[j].von) / BOGEN + 1);
+      if (j > i && linien[j].bis !== null) h -= sanft((x - linien[j].bis) / BOGEN);
+    }
+    return linien[i].bis === null ? h : h * (1 - sanft((x - linien[i].bis) / BOGEN));
+  }
+  // Wo Linie i steigt oder fällt: [von, bis], der Reihe nach. Für die Firma: wo etwas ab- oder zugeht.
+  function boegen(linien, i) {
+    var aus = [];
+    for (var j = Math.max(i, 0); j < linien.length; j++) {
+      aus.push([linien[j].von - BOGEN, linien[j].von]);
+      if (linien[j].bis !== null) aus.push([linien[j].bis, linien[j].bis + BOGEN]);
+    }
+    return aus.sort(function (p, q) { return p[0] - q[0]; });
+  }
+  function stuetzen(linien, i, von, bis) {
+    var x = [von, bis];
+    boegen(linien, i).forEach(function (b) {
+      for (var k = 0; k <= 12; k++) x.push(b[0] + BOGEN * k / 12);
+    });
+    return x.filter(function (w) { return w >= von && w <= bis; }).sort(function (p, q) { return p - q; });
+  }
+  // Der erste gerade Abschnitt, auf den ein Name dieser Breite passt; null, wenn es keinen gibt.
+  // In den flachen Anfang und Auslauf eines Bogens darf er etwas hineinragen.
+  function platz(linien, i, breite, von, bis) {
+    var x = von;
+    boegen(linien, i).forEach(function (b) { if (b[1] - 0.1 > x && b[0] + 0.5 < x + breite) x = b[1] - 0.1; });
+    return x + breite <= bis ? x : null;
+  }
+
+  function versionText(v) {
+    function builds(liste) {
+      return liste.map(function (b) {
+        return (b.kanal === "play" ? "Google Play" : "TestFlight") + " (Build " + b.build + ")";
+      }).join(" und ");
+    }
+    var erste = v.builds.filter(function (b) { return b.datum === v.datum; });
+    var spaeter = v.builds.filter(function (b) { return b.datum !== v.datum; });
+    return "Version " + v.version + (erste.length ? " ist bei " + builds(erste) : "") + "."
+      + (spaeter.length ? " Danach " + spaeter.map(function (b) {
+        return "Build " + b.build + (b.kanal === "play" ? " bei Google Play" : "") + " am " + tag(b.datum);
+      }).join(", ") + "." : "");
+  }
+
+  // Alles, was an einem Tag auf einer Linie steht, ist ein Punkt. linie -1 ist die Firma.
+  function punkte(d) {
+    var je = {}, aus = [];
+    function dazu(linie, name, datum, text, art, anzahl) {
+      var k = datum + "/" + linie;
+      if (!je[k]) aus.push(je[k] = { datum: datum, linie: linie, name: name, texte: [], anzahl: 0, ziele: 0, versionen: 0 });
+      je[k].texte.push(text);
+      je[k].anzahl += anzahl || 1;
+      if (art) je[k][art] += anzahl || 1;
+    }
+    d.linien.forEach(function (l, i) {
+      var ohne = {};
+      l.versionen.forEach(function (v) {
+        // Mehrere Versionen ohne Builds am selben Tag stehen in einem Satz.
+        if (!v.builds.length) (ohne[v.datum] = ohne[v.datum] || []).push(v.version);
+        else dazu(i, l.name, v.datum, versionText(v), "versionen");
+      });
+      Object.keys(ohne).forEach(function (t) {
+        dazu(i, l.name, t, ohne[t].length > 1 ? "Versionen " + ohne[t].slice(0, -1).join(", ") + " und " + ohne[t].slice(-1) + "."
+          : "Version " + ohne[t][0] + ".", "versionen", ohne[t].length);
+      });
+      l.meilensteine.forEach(function (m) { dazu(i, l.name, m.datum, m.text); });
+    });
+    d.ziele.forEach(function (z) {
+      if (z.erreicht) dazu(-1, FIRMA, z.erreicht, "🏁 Ziel erreicht: " + zielName(z) + (z.belohnung ? ". Belohnung: " + z.belohnung : ""), "ziele");
+    });
+    d.meilensteine.forEach(function (m) { dazu(-1, FIRMA, m.datum, m.text); });
+    // Der Zeit nach; am selben Tag von oben nach unten, die Firma zuletzt.
+    return aus.sort(function (p, q) {
+      return p.datum < q.datum ? -1 : p.datum > q.datum ? 1 : (p.linie < 0) - (q.linie < 0) || p.linie - q.linie;
+    });
+  }
+
   function meilensteine(d) {
-    if (!d.meilensteine.length) {
+    var alle = punkte(d);
+    var anfaenge = alle.map(function (p) { return p.datum; }).concat(d.linien.map(function (l) { return l.von; })).sort();
+    if (!anfaenge.length) {
       id("blaettern").hidden = true;
       id("zeitstrahl").replaceWith(el("p", "hinweis", "Noch keine Meilensteine eingetragen."));
       return;
     }
-    var rahmen = id("strahl"), bahn = id("bahn"), liste = id("meilensteine");
+    var rahmen = id("strahl"), bahn = id("bahn"), liste = id("meilensteine"), netz = id("netz"), namen = id("namen");
     var zurueck = id("zurueck"), weiter = id("weiter"), name = id("strahl-monat");
-    var letzter = d.meilensteine[d.meilensteine.length - 1].datum;
+    var letzter = anfaenge[anfaenge.length - 1];
     var heute = letzter > d.stand ? letzter : d.stand;
-    var monate = [], tage = [], offen = null, monatsBreite = 0;
-    for (var m = d.meilensteine[0].datum.slice(0, 7); m <= heute.slice(0, 7);) {
+    var monate = [], offen = null, rem = 16;
+    for (var m = anfaenge[0].slice(0, 7); m <= heute.slice(0, 7);) {
       monate.push(m);
       var t = m.split("-").map(Number);
       m = t[1] === 12 ? t[0] + 1 + "-01" : t[0] + "-" + String(t[1] + 1).padStart(2, "0");
     }
-    // Stelle eines Tages in Monaten ab dem Anfang: Jeder Monat ist gleich lang.
+    // Stelle eines Tages in rem ab dem Anfang: Jeder Monat ist gleich lang.
     function stelle(datum) {
       var t = datum.split("-").map(Number);
-      return monate.indexOf(datum.slice(0, 7)) + (t[2] - 0.5) / new Date(t[0], t[1], 0).getDate();
+      return MONAT * (monate.indexOf(datum.slice(0, 7)) + (t[2] - 0.5) / new Date(t[0], t[1], 0).getDate());
     }
     function ersterIn(i) {
-      return tage.filter(function (e) { return e.datum.slice(0, 7) === monate[i]; })[0];
+      return alle.filter(function (e) { return e.datum.slice(0, 7) === monate[i]; })[0];
+    }
+    var linien = d.linien.map(function (l) { return { von: stelle(l.von), bis: l.bis === null ? null : stelle(l.bis) }; });
+    var jetzt = stelle(heute), schluss = jetzt + 1.1;
+    var oben = 0;       // höchste Ebene, die je gebraucht wird
+    linien.forEach(function (l, i) {
+      stuetzen(linien, i, Math.max(0, l.von - BOGEN), schluss).forEach(function (x) { oben = Math.max(oben, hoehe(linien, i, x)); });
+    });
+    oben = Math.ceil(oben - 0.01);
+    function y(i, x) { return (oben - hoehe(linien, i, x)) * EBENE; }
+    function farbe(i) { return i < 0 ? "var(--text)" : "var(--linie-" + (i % 8 + 1) + ")"; }
+
+    // Die Linien, eingestellte zuerst: Ihr Weg zurück läuft hinter den anderen vorbei.
+    var hoch = oben * EBENE;
+    var bild = svg("svg", { viewBox: "0 0 " + schluss + " " + hoch });
+    bild.style.width = schluss + "rem";
+    bild.style.height = hoch + "rem";
+    function zeichne(i, von, bis, klasse) {
+      var pfad = svg("path", { "class": klasse, d: "M" + stuetzen(linien, i, Math.max(0, von), bis).map(function (x) {
+        return x.toFixed(3) + " " + y(i, x).toFixed(3);
+      }).join("L") });
+      pfad.style.stroke = farbe(i);
+      bild.append(pfad);
+    }
+    linien.forEach(function (l, i) {
+      if (l.bis !== null) zeichne(i, l.bis, l.bis + BOGEN, hoehe(linien, i, l.bis) > 1.01 ? "blass" : "");
+    });
+    zeichne(-1, 0, schluss, "firma");
+    linien.forEach(function (l, i) { zeichne(i, l.von - BOGEN, l.bis === null ? schluss : l.bis, ""); });
+    [-1].concat(linien.map(function (l, i) { return i; })).forEach(function (i) {
+      if (i >= 0 && linien[i].bis !== null) return;
+      var pfeil = svg("path", { d: "M" + (schluss - 0.35) + " " + (y(i, schluss) - 0.35) + "l.35 .35l-.35 .35" });
+      pfeil.style.stroke = farbe(i);
+      bild.append(pfeil);
+    });
+    netz.append(bild);
+
+    // Namen: am Anfang der Linie, hinter dem Pfeil und, solange beide nicht zu
+    // sehen sind, am rechten Rand des Ausschnitts.
+    var schilder = [-1].concat(linien.map(function (l, i) { return i; })).map(function (i) {
+      function schild(klasse) {
+        var s = el("span", klasse, i < 0 ? FIRMA : d.linien[i].name);
+        s.style.setProperty("--farbe", farbe(i));
+        namen.append(s);
+        return s;
+      }
+      return { i: i, von: i < 0 ? 0 : linien[i].von, bis: i < 0 ? null : linien[i].bis,
+        anfang: schild("anfang"), ende: i < 0 || linien[i].bis === null ? schild("ende") : null, rand: schild("anfang") };
+    });
+    function hinstellen(s, x, hoeheDort) { s.style.left = x + "rem"; s.style.top = hoeheDort + "rem"; }
+    function schilderSetzen() {
+      var kante = schluss;
+      schilder.forEach(function (s) {
+        s.breite = s.anfang.offsetWidth / rem;
+        var von = s.von + 0.15, bis = s.bis === null ? schluss : s.bis;
+        s.x = platz(linien, s.i, s.breite, von, bis);
+        // Eine kurze, eingestellte Linie hat sonst nirgends einen Namen.
+        if (s.x === null && s.ende === null) s.x = von;
+        s.anfang.hidden = s.x === null;
+        if (s.x !== null) hinstellen(s.anfang, s.x, y(s.i, s.x));
+        if (s.ende) {
+          hinstellen(s.ende, schluss + 0.3, y(s.i, schluss));
+          kante = Math.max(kante, schluss + 0.3 + s.ende.offsetWidth / rem);
+        }
+      });
+      rechts = kante + 0.5;
+      bahn.style.width = Math.max(monate.length * MONAT, rechts) + "rem";
+    }
+    function randSetzen() {
+      var links = rahmen.scrollLeft / rem, bis = links + rahmen.clientWidth / rem;
+      schilder.forEach(function (s) {
+        var x = bis - s.breite - 0.4;
+        var da = x > s.von && x + s.breite <= (s.bis === null ? schluss : s.bis)
+          && !(s.x !== null && s.x + s.breite > links && s.x < bis);
+        s.rand.hidden = !da;
+        if (da) hinstellen(s.rand, x, Math.min(y(s.i, x), y(s.i, x + s.breite)));
+      });
     }
 
-    d.meilensteine.forEach(function (m) {
-      var e = tage[tage.length - 1];
-      if (!e || e.datum !== m.datum) {
-        e = { datum: m.datum, stelle: stelle(m.datum), anzahl: 0, li: el("li"), knopf: el("button"), karte: el("div", "karte") };
-        e.knopf.type = "button";
-        e.li.style.setProperty("--stelle", e.stelle);
-        var zeit = el("time", "", tag(m.datum));
-        zeit.dateTime = m.datum;
-        e.karte.append(zeit);
-        e.li.append(e.knopf, e.karte);
-        liste.append(e.li);
-        tage.push(e);
-      }
-      e.anzahl += 1;
-      e.karte.append(el("p", "", m.text));
+    var tage = {};
+    alle.map(function (p) { return p.datum; }).concat(anfaenge, d.linien.map(function (l) { return l.bis; })).forEach(function (t) {
+      if (!t || tage[t]) return;
+      tage[t] = el("span", "", Number(t.slice(8)) + ".");
+      tage[t].style.left = stelle(t) + "rem";
+      id("tage").append(tage[t]);
     });
-    tage.forEach(function (e, i) {
-      e.knopf.append(el("span", "punkt", e.anzahl > 1 ? e.anzahl : ""), el("span", "tag", Number(e.datum.slice(8)) + "."));
-      e.knopf.setAttribute("aria-label", tag(e.datum) + (e.anzahl > 1 ? ", " + e.anzahl + " Meilensteine" : ", Meilenstein"));
+
+    d.linien.forEach(function (l) {
+      id("linien").append(el("li", "", l.name + ": seit " + tag(l.von) + ", " + (l.bis ? "eingestellt am " + tag(l.bis) : "läuft weiter")));
+    });
+
+    alle.forEach(function (e, i) {
+      e.stelle = stelle(e.datum);
+      e.li = el("li");
+      e.knopf = el("button");
+      e.karte = el("div", "karte");
+      e.knopf.type = "button";
+      e.li.style.setProperty("--x", e.stelle + "rem");
+      e.li.style.setProperty("--y", y(e.linie, e.stelle) + "rem");
+      e.li.style.setProperty("--farbe", farbe(e.linie));
+      var kopf = el("p", "wann"), zeit = el("time", "", tag(e.datum));
+      zeit.dateTime = e.datum;
+      kopf.append(el("strong", "", e.name), zeit);
+      e.karte.append(kopf);
+      e.texte.forEach(function (text) { e.karte.append(el("p", "", text)); });
+      e.li.append(e.knopf, e.karte);
+      liste.append(e.li);
+
+      e.knopf.append(el("span", "punkt" + (e.anzahl > 1 ? " mehrere" : ""), e.anzahl > 1 ? e.anzahl : ""));
+      if (e.ziele) e.knopf.append(el("span", "flagge", "🏁"));
+      var was = [];
+      function zaehle(n, eins, viele) { if (n) was.push(n > 1 ? n + " " + viele : eins); }
+      zaehle(e.versionen, "Version", "Versionen");
+      zaehle(e.ziele, "Ziel erreicht", "Ziele erreicht");
+      zaehle(e.anzahl - e.versionen - e.ziele, "Meilenstein", "Meilensteine");
+      e.knopf.setAttribute("aria-label", e.name + ", " + tag(e.datum) + ", " + was.join(", "));
       e.knopf.addEventListener("pointerenter", function (z) { if (z.pointerType === "mouse") oeffnen(e); });
       e.knopf.addEventListener("click", function () { oeffnen(e); });
       e.knopf.addEventListener("focus", function () { oeffnen(e); });
-      // Nur der offene Punkt ist mit Tab erreichbar, die Pfeile gehen zum nächsten.
+      // Nur der offene Punkt ist mit Tab erreichbar. Links und rechts gehen durch
+      // die Zeit, hoch und runter zum nächstgelegenen Punkt der nächsten Linie.
       e.knopf.addEventListener("keydown", function (z) {
-        var ziel = tage[i + ({ ArrowLeft: -1, ArrowRight: 1 }[z.key] || 0)];
-        if (z.key !== "ArrowLeft" && z.key !== "ArrowRight") return;
+        if (z.altKey || z.ctrlKey || z.metaKey || z.shiftKey) return;
+        var ziel, richtung = { ArrowUp: 1, ArrowDown: -1 }[z.key];
+        if (richtung) ziel = nachbar(e, richtung);
+        else if (z.key === "ArrowLeft") ziel = alle[i - 1];
+        else if (z.key === "ArrowRight") ziel = alle[i + 1];
+        else return;
         z.preventDefault();
         if (ziel) ziel.knopf.focus();
       });
     });
+    // Die ältere Linie liegt höher, die Firma ganz unten.
+    function nachbar(e, richtung) {
+      function rang(p) { return p.linie < 0 ? 0 : linien.length - p.linie; }
+      var andere = alle.filter(function (p) { return (rang(p) - rang(e)) * richtung > 0; });
+      andere.sort(function (p, q) {
+        return Math.abs(rang(p) - rang(e)) - Math.abs(rang(q) - rang(e)) || Math.abs(p.stelle - e.stelle) - Math.abs(q.stelle - e.stelle);
+      });
+      return andere[0];
+    }
     monate.forEach(function (m, i) {
       var feld = el("div", "monat"), titel = el("span", "", monatName(m));
       feld.style.setProperty("--stelle", i);
-      if (!ersterIn(i)) titel.append(el("i", "", " · kein Meilenstein"));
+      if (!ersterIn(i)) titel.append(el("i", "", " · kein Eintrag"));
       feld.append(titel);
       id("monatsfelder").append(feld);
     });
     bahn.style.setProperty("--monate", monate.length);
-    bahn.style.setProperty("--heute", stelle(heute));
+    bahn.style.setProperty("--hoch", hoch + "rem");
 
-    // Die Karte steht über ihrem Punkt, am Rand so weit verschoben, dass man sie
-    // ganz sieht. Ist der Punkt selbst nicht zu sehen, bleibt sie trotzdem bei ihm.
+    // Die Karte steht über allen Linien, ein Stiel führt zu ihrem Punkt. Am Rand
+    // rückt sie so weit, dass man sie ganz sieht, bleibt aber immer bei ihm.
     function setzen(e, links) {
-      var x = e.stelle * monatsBreite, breite = e.karte.offsetWidth;
+      var x = e.stelle * rem, breite = e.karte.offsetWidth;
       var bis = links + rahmen.clientWidth - 8 - breite;
       var karte = Math.max(links + 8, Math.min(bis, x - breite / 2));
       karte = Math.max(x - breite + 16, Math.min(x - 16, karte));
-      karte = Math.max(8, Math.min(monate.length * monatsBreite - breite - 8, karte));
+      karte = Math.max(8, Math.min(bahn.offsetWidth - breite - 8, karte));
       e.karte.style.left = karte - x + "px";
     }
     // links: wohin der Zeitstrahl gerade gleitet, sonst wo er steht.
     function oeffnen(e, links) {
-      if (offen) offen.li.className = "";
+      if (offen) {
+        offen.li.className = "";
+        tage[offen.datum].className = "";
+      }
       offen = e;
-      tage.forEach(function (t) {
+      alle.forEach(function (t) {
         t.knopf.setAttribute("aria-expanded", t === e);
         t.knopf.tabIndex = t === e ? 0 : -1;
       });
       e.li.className = "offen";
+      tage[e.datum].className = "gewaehlt";
       setzen(e, links === undefined ? rahmen.scrollLeft : links);
     }
     function ordnen() {
-      monatsBreite = id("monatsfelder").firstChild.getBoundingClientRect().width;
-      rahmen.style.setProperty("--karten", Math.max.apply(null, tage.map(function (e) { return e.karte.offsetHeight; })) + "px");
+      rem = id("monatsfelder").firstChild.getBoundingClientRect().width / MONAT;
+      schilderSetzen();
+      rahmen.style.setProperty("--karten", Math.max.apply(null, [0].concat(alle.map(function (e) { return e.karte.offsetHeight; }))) + "px");
       // Auch die geschlossenen: Sie sollen den Zeitstrahl nicht breiter machen.
-      tage.forEach(function (e) { setzen(e, rahmen.scrollLeft); });
+      alle.forEach(function (e) { setzen(e, rahmen.scrollLeft); });
+      randSetzen();
     }
+    var rechts = 0;     // bis hierhin reichen die Namen hinter den Pfeilen
     function ende() { return rahmen.scrollWidth - rahmen.clientWidth; }
-    // Der letzte Monat, so weit rechts, dass der neueste Punkt zu sehen ist.
+    // Der letzte Monat, so weit rechts, dass heute und die Namen zu sehen sind.
     function beimNeuesten() {
-      return Math.min(ende(), Math.max((monate.length - 1) * monatsBreite,
-        neuester.stelle * monatsBreite + 48 - rahmen.clientWidth));
+      return Math.max(0, Math.min(ende(), Math.max((monate.length - 1) * MONAT * rem, rechts * rem - rahmen.clientWidth)));
     }
     function hier() {
-      return Math.max(0, Math.min(monate.length - 1, Math.floor((rahmen.scrollLeft + rahmen.clientWidth / 4) / monatsBreite)));
+      return Math.max(0, Math.min(monate.length - 1, Math.floor((rahmen.scrollLeft + rahmen.clientWidth / 4) / rem / MONAT)));
     }
     function anzeigen() {
       var text = monatName(monate[hier()]);
@@ -362,24 +566,25 @@
       // aria-disabled statt disabled: Der Knopf behält so den Tastatur-Fokus.
       zurueck.setAttribute("aria-disabled", rahmen.scrollLeft < 2);
       weiter.setAttribute("aria-disabled", rahmen.scrollLeft > beimNeuesten() - 2);
+      randSetzen();
     }
     function gehe(x) {
       var ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches
-        || Math.abs(x - rahmen.scrollLeft) > 3 * monatsBreite;
+        || Math.abs(x - rahmen.scrollLeft) > 3 * MONAT * rem;
       rahmen.scrollTo({ left: x, behavior: ruhig ? "auto" : "smooth" });
     }
-    // Zum Anfang eines Monats, sein erster Meilenstein klappt auf. Liegt der noch
+    // Zum Anfang eines Monats, sein erster Punkt klappt auf. Liegt der noch
     // nicht im Bild, weiter bis zu ihm, aber nur so weit, dass der Monat vorn bleibt.
     function blaettern(schritt) {
       var i = hier() + schritt;
       if (i < 0) return gehe(0);
       if (i >= monate.length) {
-        oeffnen(neuester, beimNeuesten());
+        if (neuester) oeffnen(neuester, beimNeuesten());
         return gehe(beimNeuesten());
       }
-      var x = i * monatsBreite, erster = ersterIn(i);
-      if (erster && erster.stelle * monatsBreite + 24 > x + rahmen.clientWidth) {
-        x = Math.min(erster.stelle * monatsBreite - rahmen.clientWidth / 2, x + monatsBreite - rahmen.clientWidth / 4 - 1);
+      var monat = MONAT * rem, x = i * monat, erster = ersterIn(i);
+      if (erster && erster.stelle * rem + 24 > x + rahmen.clientWidth) {
+        x = Math.min(erster.stelle * rem - rahmen.clientWidth / 2, x + monat - rahmen.clientWidth / 4 - 1);
       }
       x = Math.min(x, ende());
       if (erster) oeffnen(erster, x);
@@ -398,32 +603,38 @@
     });
     rahmen.addEventListener("scroll", anzeigen, { passive: true });
 
-    var neuester = tage[tage.length - 1];
+    var neuester = alle[alle.length - 1];
     ordnen();
     rahmen.scrollLeft = beimNeuesten();
-    oeffnen(neuester);
+    if (neuester) oeffnen(neuester);
     anzeigen();
     // Neue Breite, größere Schrift oder nachgeladene Schriftart: neu messen, Stelle behalten.
     new ResizeObserver(function () {
-      var links = rahmen.scrollLeft, vorher = monatsBreite;
+      var links = rahmen.scrollLeft, vorher = rem;
       ordnen();
-      if (monatsBreite !== vorher) rahmen.scrollLeft = links / vorher * monatsBreite;
+      if (rem !== vorher) rahmen.scrollLeft = links / vorher * rem;
       anzeigen();
     }).observe(rahmen);
-    if (document.fonts) document.fonts.ready.then(ordnen);
+    if (document.fonts) document.fonts.ready.then(function () {
+      var amEnde = rahmen.scrollLeft >= beimNeuesten() - 2;
+      ordnen();
+      if (amEnde) rahmen.scrollLeft = beimNeuesten();
+      anzeigen();
+    });
   }
 
   function zaehlung(d) {
     var seit = d.zahlen.stunden.seit;
     [
       "Erledigte Issues und Versionen kommen von GitHub. Mehrere Builds derselben Version zählen einmal.",
+      "Auf dem Zeitstrahl beginnt eine Linie an dem Tag, an dem das Projekt auf GitHub entstanden ist. Jede Version steht an dem Tag, an dem ihr erster Build fertig war.",
       "App-Sessions zählen, wie oft Tester eine App auf dem iPhone geöffnet haben, laut TestFlight. Apple nennt nur Summen, darum wird der Zuwachs täglich festgehalten. Was sich keinem Monat sicher zuordnen lässt, zählt nur in der Gesamtzahl.",
       "Stunden sind geschätzt: Zeit, in der ich oder Claude etwas getan haben. Pausen ab 15 Minuten zählen nicht. Arbeit an zwei Apps gleichzeitig zählt bei jeder App, in der Gesamtzahl aber nur einmal.",
       "„Übergreifend“ ist Arbeit, die keiner einzelnen App zugeordnet ist.",
       seit ? "Stunden und Tokens gibt es seit dem " + tag(seit) + ". Was davor war, fehlt." : "Für Stunden und Tokens gibt es noch keine Daten.",
       "Tokens sind Textstücke, die Claude liest oder schreibt. Fast alle sind wiederholtes Lesen aus dem Zwischenspeicher. Der Gegenwert nach API-Preisen ist eine Schätzung: Bezahlt habe ich das Abo, und das steht bei den Kosten.",
       "Downloads zählen Testversionen und App Stores zusammen. Bei TestFlight zählen Personen: Wer ein Update lädt, zählt nicht noch einmal.",
-      "Nächstes Ziel ist das kleinste offene eigene Ziel, sonst die nächste Stufe: 100, 1.000, 10.000 … Eigene Ziele gibt es für Downloads und Umsatz. Bei Kosten ist die Stufe nur der Maßstab.",
+      "Nächstes Ziel ist das kleinste offene eigene Ziel, sonst die nächste Stufe: 100, 1.000, 10.000 … Eigene Ziele gibt es für Downloads und Umsatz.",
       "Umsatz, Kosten und die übrigen Downloads trage ich von Hand ein. Was fehlt, steht als „" + FEHLT + "“ oder „–“ da und wird nicht geschätzt."
     ].forEach(function (text) { id("zaehlung").append(el("li", "", text)); });
   }
